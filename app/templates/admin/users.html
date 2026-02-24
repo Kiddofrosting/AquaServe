@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Admin — Users{% endblock %}
+{% block content %}
+<div class="admin-wrapper">
+    {% include "admin/_sidebar.html" %}
+    <div class="admin-content">
+        <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
+            <div>
+                <h4 style="font-family:var(--font-display);font-weight:800;margin-bottom:.25rem">Portal Users</h4>
+                <p class="text-muted small mb-0">{{ users|length }} registered users</p>
+            </div>
+            <a href="{{ url_for('admin.user_new') }}" class="btn btn-aqua btn-sm"><i class="fas fa-user-plus me-2"></i>Add User</a>
+        </div>
+        <div class="chart-card">
+            <div class="table-responsive">
+                <table class="table table-aqua mb-0">
+                    <thead>
+                        <tr><th>Name</th><th>Email</th><th>Role</th><th>Organisation</th><th>Status</th><th>Last Login</th><th>Actions</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for u in users %}
+                        <tr>
+                            <td style="font-weight:600">{{ u.first_name }} {{ u.last_name }}</td>
+                            <td style="font-size:.85rem">{{ u.email }}</td>
+                            <td><span class="badge badge-role badge-role-{{ u.role }}">{{ u.role.replace('_',' ').title() }}</span></td>
+                            <td style="font-size:.85rem">{{ u.organization or '—' }}</td>
+                            <td>
+                                {% if u.is_active %}
+                                <span class="badge" style="background:#dcfce7;color:#16a34a;font-size:.7rem">Active</span>
+                                {% else %}
+                                <span class="badge" style="background:#fee2e2;color:#dc2626;font-size:.7rem">Inactive</span>
+                                {% endif %}
+                            </td>
+                            <td style="font-size:.8rem">{{ u.last_login.strftime('%d %b %Y') if u.last_login else 'Never' }}</td>
+                            <td>
+                                {% if u._id|string != current_user._id|string %}
+                                <form method="POST" action="{{ url_for('admin.user_toggle_active', user_id=u._id) }}" style="display:inline">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button type="submit" class="btn btn-sm {{ 'btn-outline-danger' if u.is_active else 'btn-outline-success' }}" title="{{ 'Deactivate' if u.is_active else 'Activate' }}">
+                                        <i class="fas fa-{{ 'ban' if u.is_active else 'check' }}"></i>
+                                    </button>
+                                </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="7" class="text-center py-4 text-muted">No users yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

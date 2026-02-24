@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Admin — {{ action }} Project{% endblock %}
+{% block content %}
+<div class="admin-wrapper">
+    {% include "admin/_sidebar.html" %}
+    <div class="admin-content">
+        <div class="d-flex align-items-center mb-4">
+            <a href="{{ url_for('admin.projects') }}" class="btn btn-aqua-outline btn-sm me-3"><i class="fas fa-arrow-left"></i></a>
+            <h4 style="font-family:var(--font-display);font-weight:800;margin:0">{{ action }} Project</h4>
+        </div>
+        <div class="chart-card">
+            <form method="POST" novalidate>
+                {{ form.hidden_tag() }}
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label">Project Title *</label>
+                        {{ form.title(class="form-control " + ("is-invalid" if form.title.errors else "")) }}
+                        {% for e in form.title.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Client / Implementing Partner *</label>
+                        {{ form.client(class="form-control " + ("is-invalid" if form.client.errors else "")) }}
+                        {% for e in form.client.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Donor *</label>
+                        {{ form.donor(class="form-control " + ("is-invalid" if form.donor.errors else "")) }}
+                        {% for e in form.donor.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Location *</label>
+                        {{ form.location(class="form-control " + ("is-invalid" if form.location.errors else "")) }}
+                        {% for e in form.location.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Country *</label>
+                        {{ form.country(class="form-control " + ("is-invalid" if form.country.errors else "")) }}
+                        {% for e in form.country.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Year *</label>
+                        {{ form.year(class="form-control " + ("is-invalid" if form.year.errors else "")) }}
+                        {% for e in form.year.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Sector *</label>
+                        {{ form.sector(class="form-select " + ("is-invalid" if form.sector.errors else "")) }}
+                        {% for e in form.sector.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Status *</label>
+                        {{ form.status(class="form-select " + ("is-invalid" if form.status.errors else "")) }}
+                        {% for e in form.status.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Problem Statement *</label>
+                        {{ form.problem_statement(class="form-control " + ("is-invalid" if form.problem_statement.errors else ""), rows=4) }}
+                        {% for e in form.problem_statement.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Intervention Strategy *</label>
+                        {{ form.intervention(class="form-control " + ("is-invalid" if form.intervention.errors else ""), rows=4) }}
+                        {% for e in form.intervention.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Key Outcomes <small class="text-muted">(one per line)</small></label>
+                        {{ form.outcomes_text(class="form-control " + ("is-invalid" if form.outcomes_text.errors else ""), rows=5, placeholder="e.g. 42 schools equipped with safe water access") }}
+                        {% for e in form.outcomes_text.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Beneficiaries</label>
+                        {{ form.beneficiaries(class="form-control") }}
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Budget (USD)</label>
+                        {{ form.budget_usd(class="form-control") }}
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-check mt-4 pt-2">
+                            {{ form.featured(class="form-check-input") }}
+                            <label class="form-check-label" for="{{ form.featured.id }}">Feature on homepage</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Latitude <small class="text-muted">(e.g. -1.286)</small></label>
+                        {{ form.lat(class="form-control", placeholder="-1.286389") }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Longitude <small class="text-muted">(e.g. 36.817)</small></label>
+                        {{ form.lng(class="form-control", placeholder="36.817223") }}
+                    </div>
+                    <div class="col-12 d-flex gap-3">
+                        <button type="submit" class="btn btn-aqua"><i class="fas fa-save me-2"></i>{{ action }} Project</button>
+                        <a href="{{ url_for('admin.projects') }}" class="btn btn-aqua-outline">Cancel</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

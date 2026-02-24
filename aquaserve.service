@@ -1,0 +1,22 @@
+[Unit]
+Description=AquaServe Consulting Ltd Flask Application
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/aquaserve
+Environment="FLASK_ENV=production"
+EnvironmentFile=/var/www/aquaserve/.env
+ExecStart=/var/www/aquaserve/venv/bin/gunicorn \
+    --workers 3 \
+    --bind unix:/run/aquaserve.sock \
+    --access-logfile /var/log/aquaserve/access.log \
+    --error-logfile /var/log/aquaserve/error.log \
+    --timeout 120 \
+    run:app
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

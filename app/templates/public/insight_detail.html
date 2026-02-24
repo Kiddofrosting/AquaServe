@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ insight.title }}{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div class="container page-header-content">
+        <nav aria-label="breadcrumb" class="breadcrumb-aqua mb-3">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{{ url_for('public.home') }}">Home</a></li>
+                <li class="breadcrumb-item"><a href="{{ url_for('public.insights') }}">Insights</a></li>
+                <li class="breadcrumb-item active">{{ insight.title[:40] }}...</li>
+            </ol>
+        </nav>
+        <span style="background:rgba(255,255,255,.15);color:rgba(255,255,255,.85);font-size:.75rem;font-weight:600;padding:.35rem .9rem;border-radius:100px">{{ insight.category or 'Insight' }}</span>
+        <h1 class="mt-3">{{ insight.title }}</h1>
+        <p class="lead mb-0">{{ insight.created_at.strftime('%d %B %Y') if insight.created_at else '' }}</p>
+    </div>
+</div>
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="aqua-card p-5" style="line-height:1.9;color:var(--neutral-700)">
+                    {{ insight.content | safe }}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

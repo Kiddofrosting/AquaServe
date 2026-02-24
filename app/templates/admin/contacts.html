@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Admin — Contacts{% endblock %}
+{% block content %}
+<div class="admin-wrapper">
+    {% include "admin/_sidebar.html" %}
+    <div class="admin-content">
+        <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+            <h4 style="font-family:var(--font-display);font-weight:800;margin:0">Contact Inquiries</h4>
+            <div class="d-flex gap-2">
+                {% for s in ['', 'new', 'resolved'] %}
+                <a href="{{ url_for('admin.contacts', status=s) }}" class="btn btn-sm {{ 'btn-aqua' if status_filter == s else 'btn-aqua-outline' }}">
+                    {{ 'All' if not s else s.title() }}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="chart-card">
+            <div class="table-responsive">
+                <table class="table table-aqua mb-0">
+                    <thead><tr><th>Name</th><th>Email</th><th>Organisation</th><th>Type</th><th>Subject</th><th>Date</th><th>Status</th><th></th></tr></thead>
+                    <tbody>
+                        {% for s in submissions %}
+                        <tr>
+                            <td style="font-weight:600">{{ s.name }}</td>
+                            <td style="font-size:.85rem"><a href="mailto:{{ s.email }}">{{ s.email }}</a></td>
+                            <td style="font-size:.85rem">{{ s.organization or '—' }}</td>
+                            <td><span class="badge" style="background:var(--aqua-50);color:var(--teal-primary);font-size:.65rem">{{ s.inquiry_type.replace('_',' ').title() }}</span></td>
+                            <td style="font-size:.85rem;max-width:200px">{{ s.subject[:50] }}</td>
+                            <td style="font-size:.8rem;white-space:nowrap">{{ s.created_at.strftime('%d %b %Y') if s.created_at else '' }}</td>
+                            <td>
+                                <span class="badge" style="background:{{ '#dcfce7' if s.status == 'resolved' else '#fef2f2' }};color:{{ '#16a34a' if s.status == 'resolved' else '#dc2626' }};font-size:.65rem">{{ s.status }}</span>
+                            </td>
+                            <td>
+                                {% if s.status == 'new' %}
+                                <form method="POST" action="{{ url_for('admin.mark_contact_resolved', sub_id=s._id) }}" style="display:inline">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button type="submit" class="btn btn-sm btn-outline-success" title="Mark resolved"><i class="fas fa-check"></i></button>
+                                </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="8" class="text-center py-4 text-muted">No submissions yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

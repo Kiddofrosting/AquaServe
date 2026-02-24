@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Admin — {{ action }} User{% endblock %}
+{% block content %}
+<div class="admin-wrapper">
+    {% include "admin/_sidebar.html" %}
+    <div class="admin-content">
+        <div class="d-flex align-items-center mb-4">
+            <a href="{{ url_for('admin.users') }}" class="btn btn-aqua-outline btn-sm me-3"><i class="fas fa-arrow-left"></i></a>
+            <h4 style="font-family:var(--font-display);font-weight:800;margin:0">{{ action }} User</h4>
+        </div>
+        <div class="chart-card" style="max-width:600px">
+            <form method="POST" novalidate>
+                {{ form.hidden_tag() }}
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">First Name *</label>
+                        {{ form.first_name(class="form-control " + ("is-invalid" if form.first_name.errors else "")) }}
+                        {% for e in form.first_name.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Last Name *</label>
+                        {{ form.last_name(class="form-control " + ("is-invalid" if form.last_name.errors else "")) }}
+                        {% for e in form.last_name.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Email *</label>
+                        {{ form.email(class="form-control " + ("is-invalid" if form.email.errors else "")) }}
+                        {% for e in form.email.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Organisation</label>
+                        {{ form.organization(class="form-control") }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Phone</label>
+                        {{ form.phone(class="form-control") }}
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Role *</label>
+                        {{ form.role(class="form-select " + ("is-invalid" if form.role.errors else "")) }}
+                        {% for e in form.role.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Temporary Password *</label>
+                        {{ form.password(class="form-control " + ("is-invalid" if form.password.errors else "")) }}
+                        <div class="form-text">User will be prompted to change this on first login.</div>
+                        {% for e in form.password.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Assigned Projects <small class="text-muted">(comma-separated slugs)</small></label>
+                        {{ form.assigned_projects(class="form-control", placeholder="project-slug-1, project-slug-2") }}
+                    </div>
+                    <div class="col-12 d-flex gap-3">
+                        <button type="submit" class="btn btn-aqua"><i class="fas fa-save me-2"></i>{{ action }} User</button>
+                        <a href="{{ url_for('admin.users') }}" class="btn btn-aqua-outline">Cancel</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

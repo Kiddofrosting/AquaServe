@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block title %}Portal Dashboard{% endblock %}
+
+{% block content %}
+<div class="portal-header">
+    <div class="container">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div>
+                <h2 style="color:#fff;font-family:var(--font-display);font-weight:800;margin-bottom:.25rem">
+                    Welcome back, {{ current_user.first_name }}
+                </h2>
+                <p style="color:rgba(255,255,255,.7);margin:0;font-size:.9rem">
+                    <span class="badge badge-role badge-role-{{ current_user.role }}">{{ current_user.role.replace('_', ' ').title() }}</span>
+                    <span class="ms-2">{{ current_user.organization or 'AquaServe Partner' }}</span>
+                </p>
+            </div>
+            <div class="d-flex gap-2">
+                {% if current_user.is_project_manager %}
+                <a href="{{ url_for('portal.upload_document') }}" class="btn btn-white btn-sm">
+                    <i class="fas fa-upload me-2"></i>Upload Document
+                </a>
+                {% endif %}
+                <a href="{{ url_for('portal.documents') }}" class="btn btn-sm" style="border:1.5px solid rgba(255,255,255,.4);color:#fff;border-radius:var(--radius-md);padding:.45rem 1rem;font-weight:600">
+                    <i class="fas fa-folder me-2"></i>All Documents
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="py-4">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Quick Stats -->
+            <div class="col-12">
+                <div class="row g-3">
+                    {% for icon, label, value, color in [
+                        ('fa-folder-open', 'Accessible Projects', projects|length, 'var(--teal-primary)'),
+                        ('fa-file-alt', 'Documents Available', recent_docs|length, 'var(--aqua-600)'),
+                        ('fa-history', 'Recent Activities', recent_activity|length, 'var(--teal-700)'),
+                    ] %}
+                    <div class="col-md-4">
+                        <div class="admin-stat">
+                            <div class="admin-stat-icon" style="background:{{ color }}11;color:{{ color }}">
+                                <i class="fas {{ icon }}"></i>
+                            </div>
+                            <div class="admin-stat-num">{{ value }}</div>
+                            <div class="admin-stat-label">{{ label }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Projects -->
+            <div class="col-lg-6">
+                <div class="aqua-card h-100">
+                    <div class="p-4 border-bottom" style="border-color:var(--neutral-100) !important">
+                        <h5 style="font-family:var(--font-display);font-weight:700;margin:0"><i class="fas fa-briefcase me-2 text-aqua"></i>Your Projects</h5>
+                    </div>
+                    <div class="p-2">
+                        {% for project in projects %}
+                        <div class="document-row">
+                            <div class="doc-icon" style="background:var(--aqua-50);color:var(--teal-primary)">
+                                <i class="fas fa-water"></i>
+                            </div>
+                            <div class="flex-fill">
+                                <div style="font-size:.875rem;font-weight:600">{{ project.title }}</div>
+                                <div style="font-size:.75rem;color:var(--neutral-500)">{{ project.location }} · {{ project.year }}</div>
+                            </div>
+                            <span class="badge badge-status-{{ project.status }} rounded-pill" style="font-size:.7rem;font-weight:600">{{ project.status }}</span>
+                        </div>
+                        {% else %}
+                        <div class="p-4 text-center text-muted">
+                            <i class="fas fa-folder-open d-block mb-2 fa-2x opacity-25"></i>
+                            No projects assigned yet.
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Documents -->
+            <div class="col-lg-6">
+                <div class="aqua-card h-100">
+                    <div class="p-4 border-bottom d-flex align-items-center justify-content-between" style="border-color:var(--neutral-100) !important">
+                        <h5 style="font-family:var(--font-display);font-weight:700;margin:0"><i class="fas fa-file-alt me-2 text-aqua"></i>Recent Documents</h5>
+                        <a href="{{ url_for('portal.documents') }}" class="small text-aqua">View all</a>
+                    </div>
+                    <div class="p-2">
+                        {% for doc in recent_docs %}
+                        {% set ext = doc.original_filename.split('.')[-1].lower() if doc.original_filename else 'pdf' %}
+                        <div class="document-row">
+                            <div class="doc-icon doc-icon-{{ ext }}">
+                                <i class="fas fa-file-{{ 'pdf' if ext == 'pdf' else 'word' if ext in ['doc','docx'] else 'excel' if ext in ['xls','xlsx'] else 'alt' }}"></i>
+                            </div>
+                            <div class="flex-fill">
+                                <div style="font-size:.875rem;font-weight:600">{{ doc.title }}</div>
+                                <div style="font-size:.75rem;color:var(--neutral-500)">{{ doc.document_type }} · {{ doc.uploaded_at.strftime('%d %b %Y') if doc.uploaded_at else '' }}</div>
+                            </div>
+                            <a href="{{ url_for('portal.download_document', doc_id=doc._id) }}" class="btn btn-aqua btn-sm" style="font-size:.75rem;padding:.3rem .75rem">
+                                <i class="fas fa-download"></i>
+                            </a>
+                        </div>
+                        {% else %}
+                        <div class="p-4 text-center text-muted">
+                            <i class="fas fa-file-alt d-block mb-2 fa-2x opacity-25"></i>
+                            No documents available yet.
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity Log -->
+            <div class="col-12">
+                <div class="aqua-card">
+                    <div class="p-4 border-bottom" style="border-color:var(--neutral-100) !important">
+                        <h5 style="font-family:var(--font-display);font-weight:700;margin:0"><i class="fas fa-history me-2 text-aqua"></i>Recent Activity</h5>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-aqua mb-0">
+                            <thead>
+                                <tr><th>Action</th><th>Time</th><th>IP</th></tr>
+                            </thead>
+                            <tbody>
+                                {% for log in recent_activity %}
+                                <tr>
+                                    <td>{{ log.action.replace('_', ' ').title() }}</td>
+                                    <td style="white-space:nowrap">{{ log.timestamp.strftime('%d %b %Y %H:%M') if log.timestamp else '' }}</td>
+                                    <td><code style="font-size:.75rem">{{ log.ip_address or '—' }}</code></td>
+                                </tr>
+                                {% else %}
+                                <tr><td colspan="3" class="text-center py-4 text-muted">No activity yet</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

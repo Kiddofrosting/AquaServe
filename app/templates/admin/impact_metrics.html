@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Admin — Impact Metrics{% endblock %}
+{% block content %}
+<div class="admin-wrapper">
+    {% include "admin/_sidebar.html" %}
+    <div class="admin-content">
+        <h4 style="font-family:var(--font-display);font-weight:800;margin-bottom:1.5rem">Impact Metrics</h4>
+        <div class="row g-4">
+            {% for metric in metrics %}
+            <div class="col-md-6 col-lg-3">
+                <div class="admin-stat">
+                    <div class="admin-stat-icon" style="background:var(--aqua-50);color:var(--teal-primary)">
+                        <i class="fas {{ metric.icon }}"></i>
+                    </div>
+                    <div class="admin-stat-num">{{ '{:,}'.format(metric.value) }}</div>
+                    <div class="admin-stat-label mb-3">{{ metric.label }}</div>
+                    <form method="POST" action="{{ url_for('admin.update_metric', metric_id=metric._id) }}" class="d-flex gap-2">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <input type="number" name="value" value="{{ metric.value }}" class="form-control form-control-sm" min="0">
+                        <button type="submit" class="btn btn-aqua btn-sm flex-shrink-0"><i class="fas fa-save"></i></button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

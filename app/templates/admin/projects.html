@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Admin — Projects{% endblock %}
+
+{% block content %}
+<div class="admin-wrapper">
+    {% include "admin/_sidebar.html" %}
+    <div class="admin-content">
+        <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
+            <div>
+                <h4 style="font-family:var(--font-display);font-weight:800;margin-bottom:.25rem">Projects</h4>
+                <p class="text-muted small mb-0">{{ projects|length }} projects in portfolio</p>
+            </div>
+            <a href="{{ url_for('admin.project_new') }}" class="btn btn-aqua btn-sm">
+                <i class="fas fa-plus me-2"></i>New Project
+            </a>
+        </div>
+
+        <div class="chart-card">
+            <div class="table-responsive">
+                <table class="table table-aqua mb-0">
+                    <thead>
+                        <tr>
+                            <th>Title</th><th>Client</th><th>Location</th><th>Year</th>
+                            <th>Sector</th><th>Status</th><th>Beneficiaries</th><th>Featured</th><th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in projects %}
+                        <tr>
+                            <td style="font-weight:600;max-width:200px"><a href="{{ url_for('public.project_detail', slug=p.slug) }}" target="_blank">{{ p.title }}</a></td>
+                            <td style="font-size:.85rem">{{ p.client }}</td>
+                            <td style="font-size:.85rem">{{ p.location }}</td>
+                            <td>{{ p.year }}</td>
+                            <td><span class="badge" style="background:var(--aqua-50);color:var(--teal-primary);font-size:.7rem">{{ p.sector }}</span></td>
+                            <td><span class="badge badge-status-{{ p.status }}" style="font-size:.7rem">{{ p.status }}</span></td>
+                            <td>{{ '{:,}'.format(p.beneficiaries or 0) }}</td>
+                            <td>
+                                {% if p.featured %}<i class="fas fa-star text-warning"></i>{% else %}<i class="fas fa-star text-muted opacity-25"></i>{% endif %}
+                            </td>
+                            <td>
+                                <div class="d-flex gap-1">
+                                    <a href="{{ url_for('admin.project_edit', project_id=p._id) }}" class="btn btn-sm btn-outline-secondary" title="Edit"><i class="fas fa-edit"></i></a>
+                                    {% if current_user.is_super_admin %}
+                                    <form method="POST" action="{{ url_for('admin.project_delete', project_id=p._id) }}" onsubmit="return confirm('Delete this project permanently?')">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete"><i class="fas fa-trash"></i></button>
+                                    </form>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="9" class="text-center py-4 text-muted">No projects yet. <a href="{{ url_for('admin.project_new') }}">Add one</a>.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

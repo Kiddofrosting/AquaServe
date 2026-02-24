@@ -1,0 +1,64 @@
+<aside class="admin-sidebar">
+    <div class="admin-sidebar-header">
+        <div style="color:#fff;font-family:var(--font-display);font-weight:800;font-size:1rem">AquaServe CMS</div>
+        <div class="admin-sidebar-title mt-1">Content Management</div>
+    </div>
+    <nav class="admin-nav">
+        <div class="admin-nav-section">Overview</div>
+        <div class="admin-nav-item">
+            <a href="{{ url_for('admin.dashboard') }}" class="admin-nav-link {{ 'active' if request.endpoint == 'admin.dashboard' }}">
+                <i class="fas fa-tachometer-alt"></i>Dashboard
+            </a>
+        </div>
+        <div class="admin-nav-section mt-2">Content</div>
+        <div class="admin-nav-item">
+            <a href="{{ url_for('admin.projects') }}" class="admin-nav-link {{ 'active' if 'project' in (request.endpoint or '') }}">
+                <i class="fas fa-project-diagram"></i>Projects
+                <span class="ms-auto badge" style="background:rgba(255,255,255,.12);color:rgba(255,255,255,.7);font-size:.65rem">{{ ctx.total_projects }}</span>
+            </a>
+        </div>
+        <div class="admin-nav-item">
+            <a href="{{ url_for('admin.impact_metrics') }}" class="admin-nav-link {{ 'active' if 'metric' in (request.endpoint or '') }}">
+                <i class="fas fa-chart-line"></i>Impact Metrics
+            </a>
+        </div>
+        <div class="admin-nav-item">
+            <a href="{{ url_for('admin.documents') }}" class="admin-nav-link {{ 'active' if request.endpoint == 'admin.documents' }}">
+                <i class="fas fa-file-alt"></i>Documents
+            </a>
+        </div>
+        <div class="admin-nav-section mt-2">Communications</div>
+        <div class="admin-nav-item">
+            <a href="{{ url_for('admin.contacts') }}" class="admin-nav-link {{ 'active' if request.endpoint == 'admin.contacts' }}">
+                <i class="fas fa-envelope"></i>Contact Inquiries
+                {% if ctx.new_contacts > 0 %}
+                <span class="ms-auto badge" style="background:#dc2626;color:#fff;font-size:.65rem">{{ ctx.new_contacts }}</span>
+                {% endif %}
+            </a>
+        </div>
+        <div class="admin-nav-item">
+            <a href="{{ url_for('admin.newsletter') }}" class="admin-nav-link {{ 'active' if request.endpoint == 'admin.newsletter' }}">
+                <i class="fas fa-newspaper"></i>Newsletter
+            </a>
+        </div>
+        <div class="admin-nav-section mt-2">Administration</div>
+        <div class="admin-nav-item">
+            <a href="{{ url_for('admin.users') }}" class="admin-nav-link {{ 'active' if 'user' in (request.endpoint or '') }}">
+                <i class="fas fa-users"></i>Users
+            </a>
+        </div>
+        {% if current_user.is_super_admin %}
+        <div class="admin-nav-item">
+            <a href="{{ url_for('admin.audit_logs') }}" class="admin-nav-link {{ 'active' if request.endpoint == 'admin.audit_logs' }}">
+                <i class="fas fa-shield-alt"></i>Audit Logs
+            </a>
+        </div>
+        {% endif %}
+        <div class="admin-nav-section mt-2">Site</div>
+        <div class="admin-nav-item">
+            <a href="{{ url_for('public.home') }}" class="admin-nav-link" target="_blank">
+                <i class="fas fa-external-link-alt"></i>View Website
+            </a>
+        </div>
+    </nav>
+</aside>

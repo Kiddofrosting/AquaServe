@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Partner Portal Login{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block content %}
+<section style="min-height:calc(100vh - 200px);display:flex;align-items:center;background:linear-gradient(135deg,var(--teal-dark) 0%,var(--teal-primary) 60%,var(--aqua-700) 100%);padding:3rem 0;position:relative;overflow:hidden">
+    <div style="position:absolute;inset:0;opacity:.04;background-image:url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/svg%3E\")"></div>
+    <div class="container" style="position:relative;z-index:2">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+
+                <!-- Brand header -->
+                <div class="text-center mb-4">
+                    <a href="{{ url_for('public.home') }}" class="d-inline-flex align-items-center gap-2 text-white text-decoration-none mb-3">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                            <path d="M20 4C20 4 8 14 8 22C8 28.627 13.373 34 20 34C26.627 34 32 28.627 32 22C32 14 20 4 20 4Z" fill="rgba(255,255,255,0.9)"/>
+                            <circle cx="20" cy="22" r="3" fill="#0e7490"/>
+                        </svg>
+                        <span style="font-family:var(--font-display);font-size:1.5rem;font-weight:900;letter-spacing:-.02em">AquaServe</span>
+                    </a>
+                    <h4 style="color:rgba(255,255,255,.85);font-weight:400;font-size:1rem">Secure Partner Portal</h4>
+                </div>
+
+                <div class="form-card">
+                    <div class="text-center mb-4">
+                        <div style="width:56px;height:56px;background:var(--aqua-50);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.3rem;color:var(--teal-primary)">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h4 style="font-family:var(--font-display);font-weight:800">Sign In</h4>
+                        <p class="text-muted small">Access your project documents and reports</p>
+                    </div>
+
+                    <form method="POST" action="{{ url_for('auth.login') }}" novalidate>
+                        {{ form.hidden_tag() }}
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            {{ form.email(class="form-control " + ("is-invalid" if form.email.errors else ""), placeholder="your@email.com", autocomplete="email") }}
+                            {% for e in form.email.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <label class="form-label mb-0">Password</label>
+                                <a href="{{ url_for('auth.forgot_password') }}" class="small text-aqua">Forgot password?</a>
+                            </div>
+                            <div class="input-group">
+                                {{ form.password(class="form-control border-end-0 " + ("is-invalid" if form.password.errors else ""), placeholder="••••••••", autocomplete="current-password", id="passwordField") }}
+                                <button class="btn btn-outline-secondary border-start-0" type="button" id="togglePw" tabindex="-1">
+                                    <i class="fas fa-eye" id="eyeIcon"></i>
+                                </button>
+                                {% for e in form.password.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <div class="form-check">
+                                {{ form.remember_me(class="form-check-input") }}
+                                <label class="form-check-label small" for="{{ form.remember_me.id }}">Keep me signed in for 14 days</label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-aqua w-100">
+                            <i class="fas fa-sign-in-alt me-2"></i>Sign In to Portal
+                        </button>
+                    </form>
+
+                    <hr class="my-4">
+                    <div class="text-center">
+                        <p class="text-muted small mb-0">
+                            Don't have portal access? <a href="{{ url_for('public.contact') }}">Contact us</a> to request access.
+                        </p>
+                    </div>
+                </div>
+
+                <p class="text-center mt-3" style="color:rgba(255,255,255,.5);font-size:.75rem">
+                    <i class="fas fa-shield-alt me-1"></i>
+                    Secured with end-to-end encryption · WCAG Accessible
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('togglePw')?.addEventListener('click', () => {
+    const pw = document.getElementById('passwordField');
+    const icon = document.getElementById('eyeIcon');
+    if (pw.type === 'password') {
+        pw.type = 'text';
+        icon.classList.replace('fa-eye', 'fa-eye-slash');
+    } else {
+        pw.type = 'password';
+        icon.classList.replace('fa-eye-slash', 'fa-eye');
+    }
+});
+</script>
+{% endblock %}

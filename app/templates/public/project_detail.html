@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }}{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div class="container page-header-content">
+        <nav aria-label="breadcrumb" class="breadcrumb-aqua mb-3">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{{ url_for('public.home') }}">Home</a></li>
+                <li class="breadcrumb-item"><a href="{{ url_for('public.projects') }}">Projects</a></li>
+                <li class="breadcrumb-item active">{{ project.title }}</li>
+            </ol>
+        </nav>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+            <span class="badge badge-status-{{ project.status }} rounded-pill px-3 py-2" style="font-size:.75rem;font-weight:700">{{ project.status.capitalize() }}</span>
+            <span style="background:rgba(255,255,255,.15);color:rgba(255,255,255,.85);font-size:.75rem;font-weight:600;padding:.35rem .9rem;border-radius:100px">{{ project.sector }}</span>
+            <span style="background:rgba(255,255,255,.15);color:rgba(255,255,255,.85);font-size:.75rem;font-weight:600;padding:.35rem .9rem;border-radius:100px">{{ project.year }}</span>
+        </div>
+        <h1 class="mb-2">{{ project.title }}</h1>
+        <p class="lead mb-0"><i class="fas fa-map-marker-alt me-2"></i>{{ project.location }}, {{ project.country }}</p>
+    </div>
+</div>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-8">
+                <!-- Problem Statement -->
+                <div class="mb-4">
+                    <h4 style="font-family:var(--font-display);font-weight:800;margin-bottom:1rem">
+                        <span style="color:var(--teal-primary)">01.</span> Problem Statement
+                    </h4>
+                    <p style="color:var(--neutral-600);line-height:1.85;font-size:1.05rem">{{ project.problem_statement }}</p>
+                </div>
+
+                <!-- Intervention -->
+                <div class="mb-4">
+                    <h4 style="font-family:var(--font-display);font-weight:800;margin-bottom:1rem">
+                        <span style="color:var(--teal-primary)">02.</span> Intervention Strategy
+                    </h4>
+                    <p style="color:var(--neutral-600);line-height:1.85;font-size:1.05rem">{{ project.intervention }}</p>
+                </div>
+
+                <!-- Outcomes -->
+                {% if project.outcomes %}
+                <div class="mb-4">
+                    <h4 style="font-family:var(--font-display);font-weight:800;margin-bottom:1rem">
+                        <span style="color:var(--teal-primary)">03.</span> Key Outcomes
+                    </h4>
+                    <div class="row g-3">
+                        {% for outcome in project.outcomes %}
+                        <div class="col-12">
+                            <div style="display:flex;align-items:flex-start;gap:1rem;background:var(--aqua-50);border:1px solid var(--aqua-100);border-radius:var(--radius-md);padding:1rem">
+                                <div style="width:28px;height:28px;background:var(--teal-primary);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.75rem;color:#fff;font-weight:700">{{ loop.index }}</div>
+                                <p style="margin:0;color:var(--neutral-700);font-size:.9rem;line-height:1.6">{{ outcome }}</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Map -->
+                {% if project.lat and project.lng %}
+                <div class="mb-4">
+                    <h4 style="font-family:var(--font-display);font-weight:800;margin-bottom:1rem">Project Location</h4>
+                    <div id="projectMap" style="height:350px;border-radius:var(--radius-lg);border:1px solid var(--neutral-200)"></div>
+                </div>
+                {% endif %}
+
+                <!-- Documents -->
+                {% if documents %}
+                <div class="mb-4">
+                    <h4 style="font-family:var(--font-display);font-weight:800;margin-bottom:1rem">Downloads</h4>
+                    {% for doc in documents %}
+                    <div class="document-row aqua-card p-3 mb-2">
+                        <div class="doc-icon doc-icon-pdf"><i class="fas fa-file-pdf"></i></div>
+                        <div class="flex-fill">
+                            <div style="font-weight:600;font-size:.875rem">{{ doc.title }}</div>
+                            <div style="font-size:.75rem;color:var(--neutral-500)">{{ doc.document_type }}</div>
+                        </div>
+                        <a href="{{ url_for('portal.download_document', doc_id=doc._id) }}" class="btn btn-aqua btn-sm">
+                            <i class="fas fa-download me-1"></i>Download
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <div style="position:sticky;top:90px;display:flex;flex-direction:column;gap:1.25rem">
+                    <!-- Project meta -->
+                    <div class="aqua-card p-4">
+                        <h5 style="font-family:var(--font-display);font-weight:800;margin-bottom:1.25rem">Project Details</h5>
+                        {% for label, value in [
+                            ('Client', project.client),
+                            ('Donor', project.donor),
+                            ('Location', project.location),
+                            ('Country', project.country),
+                            ('Year', project.year),
+                            ('Sector', project.sector),
+                            ('Status', project.status.capitalize()),
+                        ] %}
+                        <div style="display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--neutral-100);font-size:.875rem">
+                            <span style="color:var(--neutral-500);font-weight:500">{{ label }}</span>
+                            <span style="font-weight:600;color:var(--neutral-800)">{{ value }}</span>
+                        </div>
+                        {% endfor %}
+                        {% if project.beneficiaries %}
+                        <div style="display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--neutral-100);font-size:.875rem">
+                            <span style="color:var(--neutral-500);font-weight:500">Beneficiaries</span>
+                            <span style="font-weight:700;color:var(--teal-primary)">{{ '{:,}'.format(project.beneficiaries) }}</span>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- CTA -->
+                    <div style="background:linear-gradient(135deg,var(--teal-dark),var(--teal-primary));border-radius:var(--radius-lg);padding:1.75rem;text-align:center;color:#fff">
+                        <i class="fas fa-handshake fa-2x mb-2 d-block" style="opacity:.7"></i>
+                        <h6 style="font-weight:700;margin-bottom:.5rem">Interested in this approach?</h6>
+                        <p style="font-size:.85rem;color:rgba(255,255,255,.75);margin-bottom:1rem">Contact us to discuss a similar intervention for your programme.</p>
+                        <a href="{{ url_for('public.contact') }}" class="btn btn-white btn-sm w-100">Get In Touch</a>
+                    </div>
+
+                    <a href="{{ url_for('public.projects') }}" class="btn btn-aqua-outline">
+                        <i class="fas fa-arrow-left me-2"></i>All Projects
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+{% if project.lat and project.lng %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const map = L.map('projectMap').setView([{{ project.lat }}, {{ project.lng }}], 9);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors'
+}).addTo(map);
+L.circleMarker([{{ project.lat }}, {{ project.lng }}], {
+    radius: 12, fillColor: '#0e7490', color: '#fff', weight: 3, opacity: 1, fillOpacity: 0.9
+}).addTo(map).bindPopup('<strong>{{ project.title }}</strong><br>{{ project.location }}').openPopup();
+</script>
+{% endif %}
+{% endblock %}

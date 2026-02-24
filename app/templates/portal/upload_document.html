@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Upload Document{% endblock %}
+{% block content %}
+<div class="portal-header">
+    <div class="container">
+        <h2 style="color:#fff;font-family:var(--font-display);font-weight:800">Upload Document</h2>
+        <p style="color:rgba(255,255,255,.7);margin:0">Add a document to the secure repository</p>
+    </div>
+</div>
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <div class="form-card">
+                    <form method="POST" enctype="multipart/form-data" novalidate>
+                        {{ form.hidden_tag() }}
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label">Document Title *</label>
+                                {{ form.title(class="form-control " + ("is-invalid" if form.title.errors else "")) }}
+                                {% for e in form.title.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Document Type *</label>
+                                {{ form.document_type(class="form-select " + ("is-invalid" if form.document_type.errors else "")) }}
+                                {% for e in form.document_type.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Access Level *</label>
+                                {{ form.access_level(class="form-select " + ("is-invalid" if form.access_level.errors else "")) }}
+                                <div class="form-text">Who can download this document</div>
+                                {% for e in form.access_level.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Associated Project</label>
+                                <select name="project_id" class="form-select">
+                                    <option value="">No specific project</option>
+                                    {% for p in projects %}
+                                    <option value="{{ p._id }}">{{ p.title }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Description</label>
+                                {{ form.description(class="form-control", rows=3) }}
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">File * <small class="text-muted">(PDF, DOCX, XLSX — max 16MB)</small></label>
+                                {{ form.file(class="form-control " + ("is-invalid" if form.file.errors else "")) }}
+                                {% for e in form.file.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                            </div>
+                            <div class="col-12">
+                                <div style="background:var(--aqua-50);border:1px solid var(--aqua-100);border-radius:var(--radius-sm);padding:.75rem;font-size:.8rem;color:var(--neutral-600)">
+                                    <i class="fas fa-shield-alt me-2 text-aqua"></i>Files are stored securely. All downloads are logged for audit purposes.
+                                </div>
+                            </div>
+                            <div class="col-12 d-flex gap-3">
+                                <button type="submit" class="btn btn-aqua"><i class="fas fa-upload me-2"></i>Upload Document</button>
+                                <a href="{{ url_for('portal.documents') }}" class="btn btn-aqua-outline">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

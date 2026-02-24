@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}About Us{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div class="container page-header-content">
+        <nav aria-label="breadcrumb" class="breadcrumb-aqua mb-3">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{{ url_for('public.home') }}">Home</a></li>
+                <li class="breadcrumb-item active">About</li>
+            </ol>
+        </nav>
+        <h1>About AquaServe</h1>
+        <p class="lead">A premier WASH consultancy built on expertise, integrity, and community impact.</p>
+    </div>
+</div>
+
+<section class="py-6" style="padding:5rem 0">
+    <div class="container">
+        <div class="row align-items-center gy-5">
+            <div class="col-lg-6">
+                <span class="section-eyebrow">Our Story</span>
+                <h2 class="section-title">Who We Are</h2>
+                <div class="divider-aqua"></div>
+                <p style="color:var(--neutral-600);line-height:1.8;margin-bottom:1.5rem">
+                    AquaServe Consulting Ltd is a premier WASH consultancy based in Nairobi, Kenya, dedicated to empowering communities through sustainable water, sanitation, and hygiene interventions. We specialize in strategic advisory, program design, monitoring and evaluation, and capacity building for NGOs, donor agencies, and governments.
+                </p>
+                <p style="color:var(--neutral-600);line-height:1.8;margin-bottom:2rem">
+                    Founded by a team of seasoned WASH professionals with decades of field experience across East Africa, we combine academic rigor with deep contextual understanding to deliver impactful, data-driven solutions.
+                </p>
+                <div class="row g-3">
+                    {% for title, value in [('Mission', 'To provide expert-driven, data-backed WASH solutions that transform communities and improve public health outcomes across Africa.'), ('Vision', 'A future where every community has access to safe water, dignified sanitation, and hygiene practices rooted in resilience and equity.')] %}
+                    <div class="col-12">
+                        <div style="background:var(--aqua-50);border:1px solid var(--aqua-100);border-radius:var(--radius-md);padding:1.25rem">
+                            <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--teal-primary);margin-bottom:.5rem">{{ title }}</div>
+                            <p style="margin:0;font-size:.9rem;color:var(--neutral-700);line-height:1.7">{{ value }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div style="background:linear-gradient(135deg,var(--teal-dark),var(--teal-primary));border-radius:var(--radius-xl);padding:3rem;color:#fff">
+                    <h4 style="font-family:var(--font-display);font-weight:800;margin-bottom:2rem;color:#fff">Our Values</h4>
+                    {% for icon, title, desc in [
+                        ('fa-bullseye', 'Results-Oriented', 'Every engagement is measured against clear, verifiable outcomes.'),
+                        ('fa-handshake', 'Partnership-Driven', 'We co-create solutions with communities, not for them.'),
+                        ('fa-chart-line', 'Evidence-Based', 'Rigorous data collection and analysis underpins all our work.'),
+                        ('fa-venus-mars', 'Gender-Responsive', 'We embed gender equity and social inclusion in every intervention.'),
+                        ('fa-leaf', 'Sustainability-Focused', 'Long-term community ownership is our measure of success.'),
+                    ] %}
+                    <div class="d-flex gap-3 mb-3">
+                        <div style="width:40px;height:40px;background:rgba(255,255,255,.12);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.9rem;color:var(--cyan-400)">
+                            <i class="fas {{ icon }}"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight:700;margin-bottom:.2rem">{{ title }}</div>
+                            <div style="font-size:.85rem;color:rgba(255,255,255,.7)">{{ desc }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Compliance section -->
+<section style="padding:4rem 0;background:var(--neutral-50)">
+    <div class="container">
+        <div class="row justify-content-center mb-4">
+            <div class="col-lg-7 text-center">
+                <span class="section-eyebrow">Governance</span>
+                <h2 class="section-title">Compliance & Ethics</h2>
+                <p class="section-subtitle mx-auto">We adhere to the highest standards of institutional governance, accountability, and professional ethics.</p>
+            </div>
+        </div>
+        <div class="row g-3 justify-content-center">
+            {% for item in ['Anti-Corruption Policy', 'Code of Conduct', 'Conflict of Interest Policy', 'Whistleblower Protection', 'Kenya Data Protection Act Compliance', 'WCAG Accessibility Standard', 'Gender Equality Policy', 'Child Safeguarding Policy'] %}
+            <div class="col-md-3 col-6">
+                <div style="background:#fff;border:1px solid var(--neutral-200);border-radius:var(--radius-md);padding:1rem;text-align:center;font-size:.85rem;font-weight:500;color:var(--neutral-700)">
+                    <i class="fas fa-check-circle text-aqua d-block mb-2"></i>{{ item }}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

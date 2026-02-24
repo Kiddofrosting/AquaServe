@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div class="container page-header-content">
+        <h1>Privacy Policy</h1>
+        <p class="lead mb-0">Last updated: January 2025</p>
+    </div>
+</div>
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="aqua-card p-5">
+                    {% for title, body in [
+                        ('1. Introduction', 'AquaServe Consulting Ltd ("we", "our", "us") is committed to protecting your personal data in accordance with the Kenya Data Protection Act 2019 and applicable international standards.'),
+                        ('2. Data We Collect', 'We may collect: contact information (name, email, phone), organizational affiliation, inquiry content, and technical data (IP address, browser type) when you use our website or portal.'),
+                        ('3. How We Use Your Data', 'We use your data to: respond to your inquiries, provide portal access, send newsletters (with consent), improve our services, and comply with legal obligations. We do not sell your data to third parties.'),
+                        ('4. Data Retention', 'Contact form submissions are retained for 3 years. Portal account data is retained for the duration of your active partnership and 2 years thereafter. Newsletter data is retained until you unsubscribe.'),
+                        ('5. Your Rights', 'Under the Kenya Data Protection Act 2019, you have the right to access, correct, delete, or restrict processing of your personal data. Contact privacy@aquaserve.co.ke to exercise these rights.'),
+                        ('6. Security', 'We implement industry-standard security measures including HTTPS encryption, bcrypt password hashing, CSRF protection, rate limiting, and regular security audits to protect your data.'),
+                        ('7. Cookies', 'We use only essential session cookies required for site functionality. We do not use tracking or advertising cookies.'),
+                        ('8. Contact', 'For privacy inquiries: privacy@aquaserve.co.ke | AquaServe Consulting Ltd, Westlands Business Park, Nairobi, Kenya'),
+                    ] %}
+                    <h4 style="font-family:var(--font-display);font-weight:700;margin-bottom:.75rem;margin-top:2rem">{{ title }}</h4>
+                    <p style="color:var(--neutral-600);line-height:1.8">{{ body }}</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Admin — Newsletter{% endblock %}
+{% block content %}
+<div class="admin-wrapper">
+    {% include "admin/_sidebar.html" %}
+    <div class="admin-content">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <h4 style="font-family:var(--font-display);font-weight:800;margin:0">Newsletter Subscribers</h4>
+            <span class="badge" style="background:var(--teal-primary);color:#fff;font-size:.875rem;padding:.5rem .875rem">{{ subscribers|length }} active</span>
+        </div>
+        <div class="chart-card">
+            <div class="table-responsive">
+                <table class="table table-aqua mb-0">
+                    <thead><tr><th>Email</th><th>Name</th><th>Subscribed</th></tr></thead>
+                    <tbody>
+                        {% for s in subscribers %}
+                        <tr>
+                            <td>{{ s.email }}</td>
+                            <td>{{ s.name or '—' }}</td>
+                            <td style="font-size:.85rem">{{ s.subscribed_at.strftime('%d %b %Y') if s.subscribed_at else '' }}</td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="3" class="text-center py-4 text-muted">No subscribers yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}Projects{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container page-header-content">
+        <nav aria-label="breadcrumb" class="breadcrumb-aqua mb-3">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{{ url_for('public.home') }}">Home</a></li>
+                <li class="breadcrumb-item active">Projects</li>
+            </ol>
+        </nav>
+        <h1 class="mb-2">Project Portfolio</h1>
+        <p class="lead mb-0">Evidence of our impact across East Africa — {{ total }} project{{ 's' if total != 1 }} and counting.</p>
+    </div>
+</div>
+
+<section class="py-5">
+    <div class="container">
+        <!-- Filters -->
+        <div class="aqua-card p-4 mb-4">
+            <form method="GET" action="{{ url_for('public.projects') }}" class="row g-3 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label">Year</label>
+                    <select name="year" class="form-select">
+                        <option value="">All Years</option>
+                        {% for y in all_years %}
+                        <option value="{{ y }}" {{ 'selected' if filters.year == y }}>{{ y }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Sector</label>
+                    <select name="sector" class="form-select">
+                        <option value="">All Sectors</option>
+                        {% for s in all_sectors %}
+                        <option value="{{ s }}" {{ 'selected' if filters.sector == s }}>{{ s }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Donor</label>
+                    <select name="donor" class="form-select">
+                        <option value="">All Donors</option>
+                        {% for d in all_donors %}
+                        <option value="{{ d }}" {{ 'selected' if filters.donor == d }}>{{ d }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-aqua flex-fill">Filter</button>
+                        {% if filters.year or filters.sector or filters.donor %}
+                        <a href="{{ url_for('public.projects') }}" class="btn btn-aqua-outline">Clear</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        {% if projects %}
+        <div class="row g-4">
+            {% for project in projects %}
+            <div class="col-md-6 col-lg-4">
+                <div class="project-card h-100">
+                    <div class="project-card-img">
+                        <i class="fas fa-water project-icon"></i>
+                        <span class="status-badge badge badge-status-{{ project.status }} rounded-pill px-3 py-1" style="font-size:.7rem;font-weight:700">
+                            {{ project.status.capitalize() }}
+                        </span>
+                    </div>
+                    <div class="project-card-body">
+                        <div class="project-card-meta">
+                            <span class="meta-tag">{{ project.year }}</span>
+                            <span class="meta-tag">{{ project.location }}</span>
+                            <span class="meta-tag">{{ project.sector }}</span>
+                        </div>
+                        <h5 class="project-card-title">{{ project.title }}</h5>
+                        <p style="font-size:.85rem;color:var(--neutral-600);line-height:1.6">{{ project.problem_statement[:130] }}…</p>
+                        <div class="project-card-footer">
+                            <div>
+                                <div style="font-size:.7rem;color:var(--neutral-400);text-transform:uppercase;letter-spacing:.08em">Donor</div>
+                                <div style="font-size:.875rem;font-weight:700;color:var(--teal-primary)">{{ project.client }}</div>
+                            </div>
+                            <a href="{{ url_for('public.project_detail', slug=project.slug) }}" class="btn btn-aqua btn-sm" style="font-size:.8rem;padding:.45rem 1rem">
+                                Details <i class="fas fa-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        {% if total_pages > 1 %}
+        <nav class="mt-5" aria-label="Project pagination">
+            <ul class="pagination justify-content-center">
+                {% if has_prev %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('public.projects', page=page-1, **filters) }}">
+                        <i class="fas fa-chevron-left"></i>
+                    </a>
+                </li>
+                {% endif %}
+                {% for p in range(1, total_pages + 1) %}
+                <li class="page-item {{ 'active' if p == page }}">
+                    <a class="page-link" href="{{ url_for('public.projects', page=p, **filters) }}">{{ p }}</a>
+                </li>
+                {% endfor %}
+                {% if has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('public.projects', page=page+1, **filters) }}">
+                        <i class="fas fa-chevron-right"></i>
+                    </a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-search fa-3x mb-3 text-muted opacity-50 d-block"></i>
+            <h5 class="text-muted">No projects found</h5>
+            <p class="text-muted">Try adjusting your filters.</p>
+            <a href="{{ url_for('public.projects') }}" class="btn btn-aqua-outline">Clear Filters</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

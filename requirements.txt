@@ -1,0 +1,15 @@
+Flask==3.0.3
+Flask-PyMongo==2.3.0
+Flask-Login==0.6.3
+Flask-WTF==1.2.1
+Flask-Mail==0.10.0
+Flask-Bcrypt==1.0.1
+Flask-Limiter==3.7.0
+Flask-Talisman==1.1.0
+WTForms==3.1.2
+pymongo==4.7.3
+bson==0.5.10
+python-dotenv==1.0.1
+gunicorn==22.0.0
+Werkzeug==3.0.3
+email-validator==2.1.1

@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+{% block title %}Impact Dashboard{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<div class="impact-hero">
+    <div class="container page-header-content">
+        <nav aria-label="breadcrumb" class="breadcrumb-aqua mb-3">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{{ url_for('public.home') }}">Home</a></li>
+                <li class="breadcrumb-item active">Impact</li>
+            </ol>
+        </nav>
+        <div class="row">
+            <div class="col-lg-6">
+                <span class="hero-eyebrow"><i class="fas fa-chart-bar me-2"></i>Live Impact Data</span>
+                <h1 class="hero-title" style="font-size:clamp(2rem,4vw,3.2rem)">Measuring What Matters</h1>
+                <p class="hero-subtitle">Our impact in numbers — real outcomes from real communities across East Africa.</p>
+            </div>
+            <div class="col-lg-6 d-none d-lg-flex align-items-center justify-content-end">
+                <div class="row g-3">
+                    {% for metric in metrics %}
+                    <div class="col-6">
+                        <div class="hero-card-metric" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:1.25rem;text-align:center">
+                            <div class="num counter-num" data-target="{{ metric.value }}" style="font-family:var(--font-display);font-size:2rem;font-weight:900;color:var(--cyan-400)">0</div>
+                            <div class="label" style="font-size:.75rem;color:rgba(255,255,255,.6)">{{ metric.label }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="py-5" style="background:var(--neutral-50)">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Projects by Year -->
+            <div class="col-lg-8">
+                <div class="chart-card">
+                    <div class="chart-card-header">
+                        <h5 class="chart-title"><i class="fas fa-chart-bar me-2 text-aqua"></i>Projects & Beneficiaries by Year</h5>
+                    </div>
+                    <canvas id="yearChart" height="100"></canvas>
+                </div>
+            </div>
+
+            <!-- Projects by Sector -->
+            <div class="col-lg-4">
+                <div class="chart-card h-100">
+                    <div class="chart-card-header">
+                        <h5 class="chart-title"><i class="fas fa-chart-pie me-2 text-aqua"></i>By Sector</h5>
+                    </div>
+                    <canvas id="sectorChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Interactive Map -->
+            <div class="col-12">
+                <div class="chart-card">
+                    <div class="chart-card-header">
+                        <h5 class="chart-title"><i class="fas fa-map-marked-alt me-2 text-aqua"></i>Project Locations — East Africa</h5>
+                    </div>
+                    <div id="projectMap"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+// Counter animation
+const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (!entry.isIntersecting || entry.target.dataset.animated) return;
+        entry.target.dataset.animated = '1';
+        const target = parseInt(entry.target.dataset.target, 10);
+        const fmt = new Intl.NumberFormat();
+        const start = performance.now();
+        function tick(now) {
+            const p = Math.min((now - start) / 2000, 1);
+            entry.target.textContent = fmt.format(Math.floor((1-Math.pow(1-p,3)) * target));
+            if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+    });
+}, { threshold: 0.3 });
+document.querySelectorAll('.counter-num').forEach(el => counterObs.observe(el));
+
+// Chart.js defaults
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+Chart.defaults.color = '#737373';
+
+// Year chart data from backend
+const yearData = {{ yearly_stats | tojson }};
+const sectorData = {{ sector_stats | tojson }};
+
+// Projects by year
+new Chart(document.getElementById('yearChart'), {
+    type: 'bar',
+    data: {
+        labels: yearData.map(d => d._id),
+        datasets: [{
+            label: 'Beneficiaries',
+            data: yearData.map(d => d.total_bene || 0),
+            backgroundColor: 'rgba(14,116,144,.15)',
+            borderColor: '#0e7490',
+            borderWidth: 2,
+            borderRadius: 6,
+            yAxisID: 'y1',
+        }, {
+            label: 'Projects',
+            data: yearData.map(d => d.count),
+            type: 'line',
+            borderColor: '#22d3ee',
+            backgroundColor: 'rgba(34,211,238,.08)',
+            borderWidth: 2.5,
+            pointBackgroundColor: '#22d3ee',
+            pointRadius: 5,
+            tension: .4,
+            yAxisID: 'y2',
+        }]
+    },
+    options: {
+        responsive: true,
+        interaction: { mode: 'index' },
+        scales: {
+            y1: { position: 'left', grid: { color: 'rgba(0,0,0,.04)' } },
+            y2: { position: 'right', grid: { display: false } },
+        }
+    }
+});
+
+// Sector donut
+const palette = ['#0e7490','#14b8a6','#22d3ee','#38bdf8','#0284c7','#0369a1','#065f73','#134e4a'];
+new Chart(document.getElementById('sectorChart'), {
+    type: 'doughnut',
+    data: {
+        labels: sectorData.map(d => d._id),
+        datasets: [{
+            data: sectorData.map(d => d.count),
+            backgroundColor: palette,
+            borderWidth: 2,
+            borderColor: '#fff',
+        }]
+    },
+    options: {
+        responsive: true,
+        cutout: '65%',
+        plugins: { legend: { position: 'bottom', labels: { padding: 16, usePointStyle: true } } }
+    }
+});
+
+// Leaflet map
+const map = L.map('projectMap', { scrollWheelZoom: false }).setView([0.5, 37.5], 6);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors'
+}).addTo(map);
+
+const projects = {{ map_projects | tojson }};
+const statusColors = { completed: '#16a34a', ongoing: '#d97706', pipeline: '#0e7490' };
+
+projects.forEach(p => {
+    if (!p.lat || !p.lng) return;
+    const color = statusColors[p.status] || '#0e7490';
+    const marker = L.circleMarker([p.lat, p.lng], {
+        radius: 10,
+        fillColor: color,
+        color: '#fff',
+        weight: 2,
+        opacity: 1,
+        fillOpacity: 0.85,
+    }).addTo(map);
+    marker.bindPopup(`
+        <div style="min-width:200px;font-family:'DM Sans',sans-serif">
+            <strong style="font-size:.95rem">${p.title}</strong>
+            <div style="margin-top:.5rem;font-size:.8rem;color:#666">
+                <div>📍 ${p.location}</div>
+                ${p.beneficiaries ? `<div>👥 ${p.beneficiaries.toLocaleString()} beneficiaries</div>` : ''}
+                <div>📅 ${p.year}</div>
+            </div>
+            ${p.slug ? `<a href="/projects/${p.slug}" style="display:inline-block;margin-top:.5rem;font-size:.8rem;color:#0e7490;font-weight:600">View Project →</a>` : ''}
+        </div>
+    `);
+});
+</script>
+{% endblock %}

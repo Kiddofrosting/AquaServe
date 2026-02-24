@@ -1,0 +1,362 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+{% block body_class %}home-page{% endblock %}
+
+{% block content %}
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     HERO SECTION
+     ══════════════════════════════════════════════════════════════════════ -->
+<section class="hero">
+    <div class="hero-bg-pattern"></div>
+    <div class="container">
+        <div class="row align-items-center gy-5">
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <div class="hero-eyebrow">
+                        <i class="fas fa-water me-2"></i>WASH Consulting | East Africa
+                    </div>
+                    <h1 class="hero-title">
+                        Innovating <span class="accent">WASH Solutions</span><br>
+                        for Healthier Communities
+                    </h1>
+                    <p class="hero-subtitle">
+                        Expert-driven, data-backed water, sanitation & hygiene interventions that transform communities and improve public health outcomes across Africa.
+                    </p>
+                    <div class="hero-cta-group">
+                        <a href="{{ url_for('public.projects') }}" class="btn btn-white">
+                            <i class="fas fa-briefcase me-2"></i>View Our Work
+                        </a>
+                        <a href="{{ url_for('public.contact') }}" class="btn btn-aqua-outline" style="border-color:rgba(255,255,255,.5);color:#fff;">
+                            <i class="fas fa-handshake me-2"></i>Work With Us
+                        </a>
+                    </div>
+
+                    <div class="hero-stats">
+                        {% set stat_list = [
+                            ('projects_completed', '+', 'Projects'),
+                            ('counties_covered', '', 'Counties'),
+                            ('years_experience', '', 'Years')
+                        ] %}
+                        {% for key, suffix, label in stat_list %}
+                        {% if metrics.get(key) %}
+                        <div class="hero-stat-item">
+                            <div class="hero-stat-num counter-num" data-target="{{ metrics[key].value }}">0</div><span class="hero-stat-num" style="font-size:1.5rem">{{ suffix }}</span>
+                            <div class="hero-stat-label">{{ label }}</div>
+                        </div>
+                        {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 d-none d-lg-block">
+                <div class="hero-visual">
+                    <div class="hero-card">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <div class="stat-icon" style="width:36px;height:36px;font-size:.9rem;background:rgba(34,211,238,.15);border-color:rgba(34,211,238,.2);">
+                                <i class="fas fa-chart-line" style="color:var(--cyan-400)"></i>
+                            </div>
+                            <span style="color:rgba(255,255,255,.7);font-size:.85rem;font-weight:600">Live Impact Metrics</span>
+                            <span class="ms-auto" style="width:8px;height:8px;background:#22d3ee;border-radius:50%;display:inline-block;animation:pulse 2s infinite"></span>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            {% for key, metric in metrics.items() %}
+                            {% if loop.index <= 4 %}
+                            <div class="col-6">
+                                <div class="hero-card-metric">
+                                    <div class="num counter-num" data-target="{{ metric.value }}">0</div>
+                                    <div class="label">{{ metric.label }}</div>
+                                </div>
+                            </div>
+                            {% endif %}
+                            {% endfor %}
+                        </div>
+                        <div style="background:rgba(255,255,255,.05);border-radius:8px;padding:.75rem;text-align:center;">
+                            <small style="color:rgba(255,255,255,.5)"><i class="fas fa-map-marker-alt me-1" style="color:var(--cyan-400)"></i>Operating across Kenya, East Africa</small>
+                        </div>
+                    </div>
+
+                    <!-- Floating credential badges -->
+                    <div style="position:absolute;top:-20px;right:-15px;background:#fff;border-radius:12px;padding:.75rem 1rem;box-shadow:0 8px 32px rgba(0,0,0,.15);display:flex;align-items:center;gap:.5rem;">
+                        <i class="fas fa-certificate" style="color:#f59e0b"></i>
+                        <div style="line-height:1.2">
+                            <div style="font-size:.7rem;font-weight:800;color:#111">ISO Compliant</div>
+                            <div style="font-size:.65rem;color:#888">Quality Assured</div>
+                        </div>
+                    </div>
+                    <div style="position:absolute;bottom:-15px;left:-10px;background:#fff;border-radius:12px;padding:.75rem 1rem;box-shadow:0 8px 32px rgba(0,0,0,.15);display:flex;align-items:center;gap:.5rem;">
+                        <i class="fas fa-shield-alt" style="color:var(--teal-primary)"></i>
+                        <div style="line-height:1.2">
+                            <div style="font-size:.7rem;font-weight:800;color:#111">SDG 6 Aligned</div>
+                            <div style="font-size:.65rem;color:#888">Water & Sanitation</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     PARTNER LOGOS
+     ══════════════════════════════════════════════════════════════════════ -->
+<div class="partner-logo-strip">
+    <div class="container">
+        <p class="text-center text-muted small mb-3" style="letter-spacing:.1em;text-transform:uppercase;font-weight:600">Trusted by Leading Organizations</p>
+        <div class="row justify-content-center align-items-center gy-3">
+            {% for name in ['UNICEF Kenya', 'WaterAid', 'GIZ', 'WHO', 'World Bank', 'USAID'] %}
+            <div class="col-4 col-md-2">
+                <div class="partner-logo-item">
+                    <span class="partner-name">{{ name }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     IMPACT STATS
+     ══════════════════════════════════════════════════════════════════════ -->
+<section class="stats-section">
+    <div class="container">
+        <div class="row">
+            {% for key, metric in metrics.items() %}
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas {{ metric.icon }}"></i>
+                    </div>
+                    <div class="stat-num">
+                        <span class="counter-num" data-target="{{ metric.value }}">0</span>
+                        {% if metric.value >= 100000 %}<span class="unit">+</span>{% endif %}
+                    </div>
+                    <div class="stat-label">{{ metric.label }}</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     SERVICES
+     ══════════════════════════════════════════════════════════════════════ -->
+<section class="py-6" style="padding:5rem 0">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-7 text-center">
+                <span class="section-eyebrow">Our Expertise</span>
+                <h2 class="section-title">Comprehensive WASH Solutions</h2>
+                <p class="section-subtitle mx-auto">From program design to impact evaluation — we cover the full WASH project lifecycle with technical precision.</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            {% set services_list = [
+                ('program-design', 'fa-drafting-compass', 'Program Design', 'Evidence-based WASH program design with feasibility studies, needs assessments, baseline surveys & risk analysis.'),
+                ('monitoring-evaluation', 'fa-chart-line', 'Monitoring & Evaluation', 'Rigorous impact measurement frameworks, real-time dashboards & independent evaluations.'),
+                ('capacity-building', 'fa-users-cog', 'Capacity Building', 'Institutional strengthening, facilitator training, community engagement & gender inclusion frameworks.'),
+                ('technical-assistance', 'fa-tools', 'Technical Assistance', 'Engineering advisory, water system assessments, hygiene promotion strategies & climate-WASH integration.')
+            ] %}
+            {% for slug, icon, title, desc in services_list %}
+            <div class="col-md-6 col-lg-3 fade-up">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas {{ icon }}"></i>
+                    </div>
+                    <h4 style="font-size:1.1rem;font-weight:700;margin-bottom:.75rem">{{ title }}</h4>
+                    <p style="font-size:.875rem;color:var(--neutral-600);line-height:1.7">{{ desc }}</p>
+                    <a href="{{ url_for('public.service_detail', slug=slug) }}" class="btn btn-aqua-outline btn-sm mt-3" style="font-size:.8rem;padding:.45rem 1rem">
+                        Learn More <i class="fas fa-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     WHY WORK WITH US
+     ══════════════════════════════════════════════════════════════════════ -->
+<section style="padding:5rem 0;background:var(--neutral-50)">
+    <div class="container">
+        <div class="row align-items-center gy-5">
+            <div class="col-lg-5">
+                <span class="section-eyebrow">Why AquaServe</span>
+                <h2 class="section-title">Built for Impact. Trusted by Donors.</h2>
+                <div class="divider-aqua"></div>
+                <p style="color:var(--neutral-600);line-height:1.8;margin-bottom:2rem">
+                    AquaServe Consulting Ltd is a premier WASH consultancy based in Nairobi, Kenya, dedicated to empowering communities through sustainable water, sanitation, and hygiene interventions.
+                </p>
+                <div class="d-flex flex-column gap-3">
+                    {% set reasons = [
+                        ('fa-globe-africa', 'Deep contextual understanding of East African WASH challenges'),
+                        ('fa-award', 'Proven track record with leading NGOs and UN agencies'),
+                        ('fa-venus-mars', 'Culturally sensitive, gender-inclusive approach'),
+                        ('fa-bullseye', 'Results-oriented methodologies and lean project delivery'),
+                        ('fa-community', 'Scalable, community-owned interventions'),
+                    ] %}
+                    {% for icon, text in reasons %}
+                    <div class="d-flex align-items-start gap-3">
+                        <div class="flex-shrink-0" style="width:36px;height:36px;background:var(--aqua-50);border:1px solid var(--aqua-100);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--teal-primary)">
+                            <i class="fas {{ icon }}" style="font-size:.875rem"></i>
+                        </div>
+                        <span style="color:var(--neutral-700);font-size:.9rem;line-height:1.5;padding-top:4px">{{ text }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="d-flex gap-3 mt-4">
+                    <a href="{{ url_for('public.about') }}" class="btn btn-aqua">About Us</a>
+                    <a href="#" class="btn btn-aqua-outline"><i class="fas fa-file-pdf me-2"></i>Capability Statement</a>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="row g-3">
+                    {% for stat, val, label, color in [
+                        ('fa-water', '850K+', 'Beneficiaries Reached', 'var(--teal-primary)'),
+                        ('fa-map-marker-alt', '23', 'Counties Covered', 'var(--aqua-600)'),
+                        ('fa-project-diagram', '47+', 'Projects Completed', 'var(--teal-700)'),
+                        ('fa-handshake', '15+', 'Partner Organizations', 'var(--teal-600)'),
+                    ] %}
+                    <div class="col-6">
+                        <div class="aqua-card p-4 text-center">
+                            <div style="width:52px;height:52px;background:{{ color }}11;border:1px solid {{ color }}22;border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.3rem;color:{{ color }}">
+                                <i class="fas {{ stat }}"></i>
+                            </div>
+                            <div style="font-family:var(--font-display);font-size:2rem;font-weight:900;color:var(--neutral-900);letter-spacing:-.03em">{{ val }}</div>
+                            <div style="font-size:.8rem;color:var(--neutral-500);font-weight:500">{{ label }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     FEATURED PROJECTS
+     ══════════════════════════════════════════════════════════════════════ -->
+<section style="padding:5rem 0">
+    <div class="container">
+        <div class="d-flex align-items-end justify-content-between mb-5 flex-wrap gap-3">
+            <div>
+                <span class="section-eyebrow">Case Studies</span>
+                <h2 class="section-title mb-0">Featured Projects</h2>
+            </div>
+            <a href="{{ url_for('public.projects') }}" class="btn btn-aqua-outline">
+                View All Projects <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+        <div class="row g-4">
+            {% for project in projects %}
+            <div class="col-md-6 col-lg-4 fade-up">
+                <div class="project-card">
+                    <div class="project-card-img">
+                        <i class="fas fa-water project-icon"></i>
+                        <span class="status-badge badge badge-status-{{ project.status }} rounded-pill px-3 py-1" style="font-size:.7rem;font-weight:700">
+                            {{ project.status.capitalize() }}
+                        </span>
+                    </div>
+                    <div class="project-card-body">
+                        <div class="project-card-meta">
+                            <span class="meta-tag">{{ project.year }}</span>
+                            <span class="meta-tag">{{ project.location }}</span>
+                            <span class="meta-tag">{{ project.sector }}</span>
+                        </div>
+                        <h5 class="project-card-title">{{ project.title }}</h5>
+                        <p style="font-size:.85rem;color:var(--neutral-600);line-height:1.6;margin-bottom:.875rem">
+                            {{ project.problem_statement[:140] }}…
+                        </p>
+                        <div class="project-card-footer">
+                            <div>
+                                <div style="font-size:.7rem;color:var(--neutral-400);text-transform:uppercase;letter-spacing:.08em">Partner</div>
+                                <div style="font-size:.875rem;font-weight:700;color:var(--teal-primary)">{{ project.client }}</div>
+                            </div>
+                            <a href="{{ url_for('public.project_detail', slug=project.slug) }}" class="btn btn-aqua btn-sm" style="font-size:.8rem;padding:.45rem 1rem">
+                                View <i class="fas fa-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="col-12 text-center py-5 text-muted">
+                <i class="fas fa-folder-open fa-3x mb-3 d-block text-muted opacity-25"></i>
+                <p>Projects coming soon.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     CTA BANNER
+     ══════════════════════════════════════════════════════════════════════ -->
+<section style="padding:5rem 0;background:linear-gradient(135deg,var(--teal-dark),var(--teal-primary))">
+    <div class="container text-center">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <div class="sdg-badge mb-3">SDG 6</div>
+                <h2 style="font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.75rem);font-weight:900;color:#fff;margin-bottom:1rem">
+                    Ready to Transform Communities<br>Through Better WASH?
+                </h2>
+                <p style="color:rgba(255,255,255,.75);font-size:1.05rem;margin-bottom:2.5rem">
+                    Let's discuss how AquaServe can support your next project, evaluation, or capacity building initiative.
+                </p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a href="{{ url_for('public.contact') }}" class="btn btn-white btn-lg">
+                        <i class="fas fa-envelope me-2"></i>Get In Touch
+                    </a>
+                    <a href="{{ url_for('public.impact') }}" class="btn btn-lg" style="border:2px solid rgba(255,255,255,.4);color:#fff;border-radius:var(--radius-md);font-weight:600;padding:.75rem 1.75rem">
+                        <i class="fas fa-chart-bar me-2"></i>View Impact
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// ─── Animated Counters ────────────────────────────────────────────────────────
+function animateCounter(el) {
+    const target = parseInt(el.dataset.target, 10);
+    const duration = 2000;
+    const start = performance.now();
+    const formatter = new Intl.NumberFormat();
+
+    function update(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.floor(eased * target);
+        el.textContent = formatter.format(current);
+        if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+}
+
+// ─── Intersection Observer for counters + fade-up ─────────────────────────────
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        if (el.classList.contains('counter-num') && !el.dataset.animated) {
+            el.dataset.animated = '1';
+            animateCounter(el);
+        }
+        if (el.classList.contains('fade-up')) {
+            el.classList.add('visible');
+        }
+        observer.unobserve(el);
+    });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.counter-num, .fade-up').forEach(el => observer.observe(el));
+</script>
+{% endblock %}

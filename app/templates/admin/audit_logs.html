@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Admin — Audit Logs{% endblock %}
+{% block content %}
+<div class="admin-wrapper">
+    {% include "admin/_sidebar.html" %}
+    <div class="admin-content">
+        <h4 style="font-family:var(--font-display);font-weight:800;margin-bottom:1.5rem">System Audit Logs</h4>
+        <div class="chart-card">
+            <div class="table-responsive">
+                <table class="table table-aqua mb-0">
+                    <thead><tr><th>Action</th><th>User</th><th>IP</th><th>Endpoint</th><th>Timestamp</th></tr></thead>
+                    <tbody>
+                        {% for log in logs %}
+                        <tr>
+                            <td><span class="badge" style="background:var(--aqua-50);color:var(--teal-primary);font-size:.7rem">{{ log.action.replace('_',' ') }}</span></td>
+                            <td style="font-size:.825rem">{{ log.user_email or 'Anonymous' }}</td>
+                            <td><code style="font-size:.75rem">{{ log.ip_address or '—' }}</code></td>
+                            <td style="font-size:.75rem;color:var(--neutral-500)">{{ log.endpoint or '—' }}</td>
+                            <td style="font-size:.8rem;white-space:nowrap">{{ log.timestamp.strftime('%d %b %Y %H:%M:%S') if log.timestamp else '—' }}</td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="5" class="text-center py-4 text-muted">No logs yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% if total_pages > 1 %}
+        <nav class="mt-4"><ul class="pagination justify-content-center">
+            {% for p in range(1, total_pages + 1) %}
+            <li class="page-item {{ 'active' if p == page }}"><a class="page-link" href="{{ url_for('admin.audit_logs', page=p) }}">{{ p }}</a></li>
+            {% endfor %}
+        </ul></nav>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

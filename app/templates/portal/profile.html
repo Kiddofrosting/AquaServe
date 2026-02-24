@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<div class="portal-header">
+    <div class="container">
+        <div class="d-flex align-items-center gap-4">
+            <div style="width:72px;height:72px;background:linear-gradient(135deg,var(--teal-primary),var(--cyan-400));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.75rem;font-weight:800;color:#fff;font-family:var(--font-display)">
+                {{ current_user.first_name[0] }}{{ current_user.last_name[0] }}
+            </div>
+            <div>
+                <h2 style="color:#fff;font-family:var(--font-display);font-weight:800;margin-bottom:.25rem">{{ current_user.full_name }}</h2>
+                <p style="color:rgba(255,255,255,.7);margin:0">{{ current_user.role.replace('_',' ').title() }} · {{ current_user.organization or 'AquaServe Partner' }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+<section class="py-4">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="aqua-card p-4">
+                    <h5 style="font-family:var(--font-display);font-weight:800;margin-bottom:1.25rem">Account Details</h5>
+                    {% for label, value in [
+                        ('Email', current_user.email),
+                        ('Role', current_user.role.replace('_',' ').title()),
+                        ('Organisation', current_user.organization or '—'),
+                        ('Phone', current_user.phone or '—'),
+                        ('Member Since', current_user.created_at.strftime('%B %Y') if current_user.created_at else '—'),
+                        ('Last Login', current_user.last_login.strftime('%d %b %Y %H:%M') if current_user.last_login else 'First login'),
+                    ] %}
+                    <div style="display:flex;justify-content:space-between;padding:.625rem 0;border-bottom:1px solid var(--neutral-100);font-size:.875rem">
+                        <span style="color:var(--neutral-500);font-weight:500">{{ label }}</span>
+                        <span style="font-weight:600;color:var(--neutral-800);text-align:right;max-width:60%">{{ value }}</span>
+                    </div>
+                    {% endfor %}
+                    <a href="{{ url_for('auth.change_password') }}" class="btn btn-aqua-outline w-100 mt-3 btn-sm">
+                        <i class="fas fa-key me-2"></i>Change Password
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div class="aqua-card">
+                    <div class="p-4 border-bottom" style="border-color:var(--neutral-100) !important">
+                        <h5 style="font-family:var(--font-display);font-weight:800;margin:0">Activity Log</h5>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-aqua mb-0">
+                            <thead><tr><th>Action</th><th>Time</th><th>IP Address</th></tr></thead>
+                            <tbody>
+                                {% for log in activity %}
+                                <tr>
+                                    <td><span class="badge" style="background:var(--aqua-50);color:var(--teal-primary);font-size:.7rem">{{ log.action.replace('_',' ') }}</span></td>
+                                    <td style="font-size:.825rem">{{ log.timestamp.strftime('%d %b %Y %H:%M') if log.timestamp else '—' }}</td>
+                                    <td><code style="font-size:.75rem">{{ log.ip_address or '—' }}</code></td>
+                                </tr>
+                                {% else %}
+                                <tr><td colspan="3" class="text-center py-4 text-muted">No activity yet</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" class="h-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{% block meta_description %}AquaServe Consulting Ltd - Expert-driven, data-backed WASH solutions transforming communities across East Africa.{% endblock %}">
+    <meta name="robots" content="{% block robots %}index, follow{% endblock %}">
+    <meta property="og:title" content="{% block og_title %}AquaServe Consulting Ltd{% endblock %}">
+    <meta property="og:description" content="Innovating WASH Solutions for Healthier Communities">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#0e7490">
+
+    <!-- CSRF token for JS -->
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <title>{% block title %}AquaServe Consulting Ltd{% endblock %} | WASH Consulting</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,500;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+    <link href="{{ url_for('static', filename='css/main.css') }}" rel="stylesheet">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="d-flex flex-column h-100 {% block body_class %}{% endblock %}">
+
+<!-- ─── Announcement Bar ─────────────────────────────────────────────────── -->
+<div class="announcement-bar d-none d-md-block">
+    <div class="container text-center py-1">
+        <small><i class="fas fa-water me-2"></i>Innovating WASH Solutions for Healthier Communities | Nairobi, Kenya
+        <span class="ms-4"><i class="fas fa-envelope me-1"></i>info@aquaserve.co.ke</span>
+        <span class="ms-4"><i class="fas fa-phone me-1"></i>+254 700 000 000</span>
+        </small>
+    </div>
+</div>
+
+<!-- ─── Navigation ───────────────────────────────────────────────────────── -->
+<nav class="navbar navbar-expand-lg navbar-light sticky-top bg-white shadow-sm" id="mainNav">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('public.home') }}">
+            <div class="logo-mark">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 4C20 4 8 14 8 22C8 28.627 13.373 34 20 34C26.627 34 32 28.627 32 22C32 14 20 4 20 4Z" fill="#0e7490"/>
+                    <path d="M20 4C20 4 8 14 8 22C8 28.627 13.373 34 20 34C26.627 34 32 28.627 32 22C32 14 20 4 20 4Z" fill="url(#logoGrad)" opacity="0.8"/>
+                    <path d="M14 24C14 24 17 18 20 18C23 18 26 24 26 24" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" fill="none"/>
+                    <circle cx="20" cy="22" r="3" fill="#22d3ee"/>
+                    <defs>
+                        <linearGradient id="logoGrad" x1="8" y1="4" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#065f73"/>
+                            <stop offset="100%" stop-color="#0e7490"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <div>
+                <span class="brand-name">AquaServe</span>
+                <span class="brand-sub d-block">Consulting Ltd</span>
+            </div>
+        </a>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navContent">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                <li class="nav-item">
+                    <a class="nav-link {% if request.endpoint == 'public.home' %}active{% endif %}" href="{{ url_for('public.home') }}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.endpoint == 'public.about' %}active{% endif %}" href="{{ url_for('public.about') }}">About</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle {% if request.endpoint and 'service' in request.endpoint %}active{% endif %}" href="#" data-bs-toggle="dropdown">Services</a>
+                    <ul class="dropdown-menu dropdown-menu-animated">
+                        <li><a class="dropdown-item" href="{{ url_for('public.services') }}"><i class="fas fa-th-large me-2 text-primary-aqua"></i>All Services</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="{{ url_for('public.service_detail', slug='program-design') }}"><i class="fas fa-drafting-compass me-2"></i>Program Design</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('public.service_detail', slug='monitoring-evaluation') }}"><i class="fas fa-chart-line me-2"></i>Monitoring & Evaluation</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('public.service_detail', slug='capacity-building') }}"><i class="fas fa-users-cog me-2"></i>Capacity Building</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('public.service_detail', slug='technical-assistance') }}"><i class="fas fa-tools me-2"></i>Technical Assistance</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.endpoint == 'public.projects' %}active{% endif %}" href="{{ url_for('public.projects') }}">Projects</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.endpoint == 'public.impact' %}active{% endif %}" href="{{ url_for('public.impact') }}">Impact</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.endpoint == 'public.insights' %}active{% endif %}" href="{{ url_for('public.insights') }}">Insights</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.endpoint == 'public.contact' %}active{% endif %}" href="{{ url_for('public.contact') }}">Contact</a>
+                </li>
+
+                {% if current_user.is_authenticated %}
+                <li class="nav-item dropdown ms-lg-2">
+                    <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#" data-bs-toggle="dropdown">
+                        <div class="avatar-sm">{{ current_user.first_name[0] }}{{ current_user.last_name[0] }}</div>
+                        <span class="d-none d-lg-inline">{{ current_user.first_name }}</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-animated">
+                        <li><h6 class="dropdown-header">{{ current_user.full_name }}</h6></li>
+                        <li><span class="dropdown-item-text text-muted small">{{ current_user.role.replace('_', ' ').title() }}</span></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="{{ url_for('portal.dashboard') }}"><i class="fas fa-tachometer-alt me-2"></i>Portal</a></li>
+                        {% if current_user.is_admin %}
+                        <li><a class="dropdown-item" href="{{ url_for('admin.dashboard') }}"><i class="fas fa-cog me-2"></i>Admin</a></li>
+                        {% endif %}
+                        <li><a class="dropdown-item" href="{{ url_for('portal.profile') }}"><i class="fas fa-user me-2"></i>Profile</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('auth.change_password') }}"><i class="fas fa-key me-2"></i>Change Password</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="{{ url_for('auth.logout') }}"><i class="fas fa-sign-out-alt me-2"></i>Sign Out</a></li>
+                    </ul>
+                </li>
+                {% else %}
+                <li class="nav-item ms-lg-2">
+                    <a class="btn btn-outline-primary-aqua btn-sm" href="{{ url_for('auth.login') }}">
+                        <i class="fas fa-lock me-1"></i>Partner Portal
+                    </a>
+                </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ─── Flash Messages ───────────────────────────────────────────────────── -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<div class="flash-container" id="flashContainer">
+    {% for category, message in messages %}
+    <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show mb-0 rounded-0 border-0 border-start border-4" role="alert">
+        <div class="container">
+            <i class="fas fa-{{ 'check-circle' if category == 'success' else 'exclamation-circle' if category == 'danger' else 'info-circle' }} me-2"></i>
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+
+<!-- ─── Main Content ──────────────────────────────────────────────────────── -->
+<main class="flex-shrink-0">
+    {% block content %}{% endblock %}
+</main>
+
+<!-- ─── Footer ───────────────────────────────────────────────────────────── -->
+<footer class="site-footer mt-auto">
+    <!-- Newsletter strip -->
+    <div class="footer-newsletter">
+        <div class="container">
+            <div class="row align-items-center gy-3">
+                <div class="col-lg-6">
+                    <h5 class="mb-1 fw-semibold">Stay Informed on WASH Innovation</h5>
+                    <p class="mb-0 text-white-50 small">Research, project updates & sector insights delivered monthly</p>
+                </div>
+                <div class="col-lg-6">
+                    <form method="POST" action="{{ url_for('public.newsletter_subscribe') }}" class="d-flex gap-2">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <input type="email" name="email" class="form-control" placeholder="your@email.com" required>
+                        <button type="submit" class="btn btn-newsletter flex-shrink-0">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main footer -->
+    <div class="footer-main">
+        <div class="container py-5">
+            <div class="row gy-4">
+                <div class="col-lg-4">
+                    <div class="footer-brand mb-3">
+                        <span class="brand-name-footer">AquaServe</span>
+                        <span class="d-block text-muted small">Consulting Ltd</span>
+                    </div>
+                    <p class="text-muted mb-4">Expert-driven, data-backed WASH solutions transforming communities and improving public health outcomes across East Africa.</p>
+                    <div class="sdg-badges mb-3">
+                        <span class="sdg-badge" title="SDG 6: Clean Water and Sanitation">SDG 6</span>
+                        <span class="sdg-badge" title="SDG 3: Good Health and Well-being">SDG 3</span>
+                        <span class="sdg-badge" title="SDG 5: Gender Equality">SDG 5</span>
+                        <span class="sdg-badge" title="SDG 13: Climate Action">SDG 13</span>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link" aria-label="ResearchGate"><i class="fab fa-researchgate"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-sm-6">
+                    <h6 class="footer-heading">Company</h6>
+                    <ul class="footer-links">
+                        <li><a href="{{ url_for('public.about') }}">About Us</a></li>
+                        <li><a href="{{ url_for('public.services') }}">Services</a></li>
+                        <li><a href="{{ url_for('public.projects') }}">Projects</a></li>
+                        <li><a href="{{ url_for('public.impact') }}">Impact</a></li>
+                        <li><a href="{{ url_for('public.insights') }}">Insights</a></li>
+                        <li><a href="{{ url_for('public.careers') }}">Careers</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-sm-6">
+                    <h6 class="footer-heading">Services</h6>
+                    <ul class="footer-links">
+                        <li><a href="{{ url_for('public.service_detail', slug='program-design') }}">Program Design</a></li>
+                        <li><a href="{{ url_for('public.service_detail', slug='monitoring-evaluation') }}">M&E</a></li>
+                        <li><a href="{{ url_for('public.service_detail', slug='capacity-building') }}">Capacity Building</a></li>
+                        <li><a href="{{ url_for('public.service_detail', slug='technical-assistance') }}">Technical Assistance</a></li>
+                        <li><a href="{{ url_for('public.partners') }}">Partners</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4">
+                    <h6 class="footer-heading">Contact Us</h6>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i>
+                            <span>Westlands Business Park<br>Nairobi, Kenya</span>
+                        </li>
+                        <li><i class="fas fa-envelope"></i>
+                            <a href="mailto:info@aquaserve.co.ke">info@aquaserve.co.ke</a>
+                        </li>
+                        <li><i class="fas fa-phone"></i>
+                            <a href="tel:+254700000000">+254 700 000 000</a>
+                        </li>
+                        <li><i class="fas fa-clock"></i>
+                            <span>Mon–Fri: 8:00 AM – 5:00 PM EAT</span>
+                        </li>
+                    </ul>
+                    <a href="/capability-statement.pdf" class="btn btn-outline-light btn-sm mt-2">
+                        <i class="fas fa-file-pdf me-2"></i>Download Capability Statement
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer bottom -->
+    <div class="footer-bottom">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <small>&copy; {{ year }} AquaServe Consulting Ltd. All rights reserved.</small>
+                </div>
+                <div class="col-md-6 text-center text-md-end mt-2 mt-md-0">
+                    <small>
+                        <a href="{{ url_for('public.privacy') }}">Privacy Policy</a> &middot;
+                        <a href="{{ url_for('public.compliance') }}">Compliance</a> &middot;
+                        Registered in Kenya
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// Auto-hide flash messages
+setTimeout(() => {
+    document.querySelectorAll('#flashContainer .alert').forEach(el => {
+        const bsAlert = bootstrap.Alert.getOrCreateInstance(el);
+        bsAlert.close();
+    });
+}, 6000);
+
+// Navbar scroll effect
+window.addEventListener('scroll', () => {
+    const nav = document.getElementById('mainNav');
+    if (nav) {
+        nav.classList.toggle('scrolled', window.scrollY > 50);
+    }
+});
+
+// CSRF token helper for fetch
+const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+</script>
+
+{% block extra_js %}{% endblock %}
+</body>
+</html>

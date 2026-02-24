@@ -1,0 +1,230 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="admin-wrapper">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+        <div class="admin-sidebar-header">
+            <div style="color:#fff;font-family:var(--font-display);font-weight:800;font-size:1rem">AquaServe CMS</div>
+            <div class="admin-sidebar-title mt-1">Content Management</div>
+        </div>
+        <nav class="admin-nav">
+            <div class="admin-nav-section">Overview</div>
+            <div class="admin-nav-item">
+                <a href="{{ url_for('admin.dashboard') }}" class="admin-nav-link {{ 'active' if request.endpoint == 'admin.dashboard' }}">
+                    <i class="fas fa-tachometer-alt"></i>Dashboard
+                </a>
+            </div>
+
+            <div class="admin-nav-section mt-2">Content</div>
+            <div class="admin-nav-item">
+                <a href="{{ url_for('admin.projects') }}" class="admin-nav-link {{ 'active' if 'project' in (request.endpoint or '') }}">
+                    <i class="fas fa-project-diagram"></i>Projects
+                    <span class="ms-auto badge" style="background:rgba(255,255,255,.12);color:rgba(255,255,255,.7);font-size:.65rem">{{ ctx.total_projects }}</span>
+                </a>
+            </div>
+            <div class="admin-nav-item">
+                <a href="{{ url_for('admin.impact_metrics') }}" class="admin-nav-link {{ 'active' if 'metric' in (request.endpoint or '') }}">
+                    <i class="fas fa-chart-line"></i>Impact Metrics
+                </a>
+            </div>
+            <div class="admin-nav-item">
+                <a href="{{ url_for('admin.documents') }}" class="admin-nav-link {{ 'active' if request.endpoint == 'admin.documents' }}">
+                    <i class="fas fa-file-alt"></i>Documents
+                    <span class="ms-auto badge" style="background:rgba(255,255,255,.12);color:rgba(255,255,255,.7);font-size:.65rem">{{ ctx.total_docs }}</span>
+                </a>
+            </div>
+
+            <div class="admin-nav-section mt-2">Communications</div>
+            <div class="admin-nav-item">
+                <a href="{{ url_for('admin.contacts') }}" class="admin-nav-link {{ 'active' if request.endpoint == 'admin.contacts' }}">
+                    <i class="fas fa-envelope"></i>Contact Inquiries
+                    {% if ctx.new_contacts > 0 %}
+                    <span class="ms-auto badge" style="background:#dc2626;color:#fff;font-size:.65rem">{{ ctx.new_contacts }}</span>
+                    {% endif %}
+                </a>
+            </div>
+            <div class="admin-nav-item">
+                <a href="{{ url_for('admin.newsletter') }}" class="admin-nav-link {{ 'active' if request.endpoint == 'admin.newsletter' }}">
+                    <i class="fas fa-newspaper"></i>Newsletter
+                    <span class="ms-auto badge" style="background:rgba(255,255,255,.12);color:rgba(255,255,255,.7);font-size:.65rem">{{ ctx.newsletter_count }}</span>
+                </a>
+            </div>
+
+            <div class="admin-nav-section mt-2">Administration</div>
+            <div class="admin-nav-item">
+                <a href="{{ url_for('admin.users') }}" class="admin-nav-link {{ 'active' if 'user' in (request.endpoint or '') }}">
+                    <i class="fas fa-users"></i>Users
+                    <span class="ms-auto badge" style="background:rgba(255,255,255,.12);color:rgba(255,255,255,.7);font-size:.65rem">{{ ctx.total_users }}</span>
+                </a>
+            </div>
+            {% if current_user.is_super_admin %}
+            <div class="admin-nav-item">
+                <a href="{{ url_for('admin.audit_logs') }}" class="admin-nav-link {{ 'active' if request.endpoint == 'admin.audit_logs' }}">
+                    <i class="fas fa-shield-alt"></i>Audit Logs
+                </a>
+            </div>
+            {% endif %}
+
+            <div class="admin-nav-section mt-2">Quick Links</div>
+            <div class="admin-nav-item">
+                <a href="{{ url_for('public.home') }}" class="admin-nav-link" target="_blank">
+                    <i class="fas fa-external-link-alt"></i>View Website
+                </a>
+            </div>
+            <div class="admin-nav-item">
+                <a href="{{ url_for('portal.dashboard') }}" class="admin-nav-link">
+                    <i class="fas fa-portal-exit fa-lock"></i>Partner Portal
+                </a>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="admin-content">
+        <!-- Header -->
+        <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
+            <div>
+                <h4 style="font-family:var(--font-display);font-weight:800;margin-bottom:.25rem">Dashboard Overview</h4>
+                <p class="text-muted small mb-0">Welcome back, {{ current_user.full_name }} · {{ current_user.role.replace('_',' ').title() }}</p>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="{{ url_for('admin.project_new') }}" class="btn btn-aqua btn-sm">
+                    <i class="fas fa-plus me-2"></i>New Project
+                </a>
+                <a href="{{ url_for('admin.user_new') }}" class="btn btn-aqua-outline btn-sm">
+                    <i class="fas fa-user-plus me-2"></i>Add User
+                </a>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="row g-3 mb-4">
+            {% for icon, label, value, color in [
+                ('fa-project-diagram', 'Total Projects', ctx.total_projects, '#0e7490'),
+                ('fa-users', 'Portal Users', ctx.total_users, '#0284c7'),
+                ('fa-file-alt', 'Documents', ctx.total_docs, '#14b8a6'),
+                ('fa-envelope', 'New Inquiries', ctx.new_contacts, '#dc2626' if ctx.new_contacts > 0 else '#737373'),
+            ] %}
+            <div class="col-6 col-lg-3">
+                <div class="admin-stat">
+                    <div class="admin-stat-icon" style="background:{{ color }}15;color:{{ color }}">
+                        <i class="fas {{ icon }}"></i>
+                    </div>
+                    <div class="admin-stat-num">{{ value }}</div>
+                    <div class="admin-stat-label">{{ label }}</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="row g-4">
+            <!-- Chart -->
+            <div class="col-lg-8">
+                <div class="chart-card">
+                    <div class="chart-card-header">
+                        <h6 class="chart-title">Projects & Beneficiaries by Year</h6>
+                    </div>
+                    <canvas id="adminYearChart" height="80"></canvas>
+                </div>
+            </div>
+
+            <!-- Recent Contacts -->
+            <div class="col-lg-4">
+                <div class="chart-card h-100">
+                    <div class="chart-card-header">
+                        <h6 class="chart-title">New Inquiries</h6>
+                        <a href="{{ url_for('admin.contacts') }}" class="small text-aqua">View all</a>
+                    </div>
+                    {% for s in recent_contacts %}
+                    <div class="document-row">
+                        <div class="doc-icon" style="background:var(--aqua-50);color:var(--teal-primary)">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="flex-fill">
+                            <div style="font-size:.825rem;font-weight:600">{{ s.name }}</div>
+                            <div style="font-size:.75rem;color:var(--neutral-500)">{{ s.inquiry_type }} · {{ s.created_at.strftime('%d %b') if s.created_at else '' }}</div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="py-4 text-center text-muted small">No new inquiries</div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Recent Audit Logs -->
+            <div class="col-12">
+                <div class="chart-card">
+                    <div class="chart-card-header">
+                        <h6 class="chart-title">Recent System Activity</h6>
+                        {% if current_user.is_super_admin %}
+                        <a href="{{ url_for('admin.audit_logs') }}" class="small text-aqua">Full audit log</a>
+                        {% endif %}
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-aqua mb-0">
+                            <thead>
+                                <tr><th>Action</th><th>User</th><th>IP</th><th>Time</th></tr>
+                            </thead>
+                            <tbody>
+                                {% for log in recent_logs %}
+                                <tr>
+                                    <td><span class="badge" style="background:var(--aqua-50);color:var(--teal-primary);font-size:.7rem">{{ log.action.replace('_', ' ') }}</span></td>
+                                    <td style="font-size:.825rem">{{ log.user_email or 'Anonymous' }}</td>
+                                    <td><code style="font-size:.75rem">{{ log.ip_address or '—' }}</code></td>
+                                    <td style="font-size:.8rem;white-space:nowrap">{{ log.timestamp.strftime('%d %b %H:%M') if log.timestamp else '—' }}</td>
+                                </tr>
+                                {% else %}
+                                <tr><td colspan="4" class="text-center py-3 text-muted">No activity yet</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+<script>
+const yearData = {{ yearly_stats | tojson }};
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+new Chart(document.getElementById('adminYearChart'), {
+    type: 'bar',
+    data: {
+        labels: yearData.map(d => d._id),
+        datasets: [{
+            label: 'Beneficiaries',
+            data: yearData.map(d => d.beneficiaries || 0),
+            backgroundColor: 'rgba(14,116,144,.15)',
+            borderColor: '#0e7490',
+            borderWidth: 2,
+            borderRadius: 6,
+            yAxisID: 'y1',
+        }, {
+            label: 'Projects',
+            data: yearData.map(d => d.projects),
+            type: 'line',
+            borderColor: '#22d3ee',
+            backgroundColor: 'rgba(34,211,238,.1)',
+            borderWidth: 2.5,
+            pointBackgroundColor: '#22d3ee',
+            pointRadius: 5,
+            tension: .4,
+            yAxisID: 'y2',
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y1: { position: 'left', grid: { color: 'rgba(0,0,0,.04)' } },
+            y2: { position: 'right', grid: { display: false } },
+        }
+    }
+});
+</script>
+{% endblock %}

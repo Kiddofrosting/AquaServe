@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Compliance & Ethics{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div class="container page-header-content">
+        <h1>Compliance & Ethics</h1>
+        <p class="lead mb-0">Our commitment to governance, transparency, and ethical practice.</p>
+    </div>
+</div>
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            {% for icon, title, desc in [
+                ('fa-ban', 'Anti-Corruption Policy', 'AquaServe has a zero-tolerance policy on bribery and corruption. All staff and consultants are required to comply with our Anti-Corruption Code and applicable Kenyan law.'),
+                ('fa-scroll', 'Code of Conduct', 'Our Code of Conduct sets out the professional and ethical standards expected of all AquaServe staff, consultants, and representatives.'),
+                ('fa-shield-alt', 'Whistleblower Protection', 'We provide a confidential channel for reporting concerns. Whistleblowers are protected from retaliation under our Whistleblower Protection Policy.'),
+                ('fa-child', 'Child Safeguarding', 'We are committed to the safety of children in all communities where we work. All staff are screened and trained on our Child Safeguarding Policy.'),
+                ('fa-venus-mars', 'Gender Equality', 'Gender equity and social inclusion are embedded across all our programmes, consistent with international humanitarian standards.'),
+                ('fa-database', 'Data Protection', 'We comply with the Kenya Data Protection Act 2019 and handle all personal data with appropriate security, consent, and transparency.'),
+            ] %}
+            <div class="col-md-6 col-lg-4">
+                <div class="aqua-card p-4 h-100">
+                    <div style="width:52px;height:52px;background:var(--aqua-50);border:1px solid var(--aqua-100);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:1.25rem;color:var(--teal-primary);margin-bottom:1.25rem">
+                        <i class="fas {{ icon }}"></i>
+                    </div>
+                    <h5 style="font-family:var(--font-display);font-weight:700;margin-bottom:.75rem">{{ title }}</h5>
+                    <p style="color:var(--neutral-600);font-size:.9rem;line-height:1.7;margin:0">{{ desc }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Whistleblower form -->
+        <div class="row justify-content-center mt-5">
+            <div class="col-lg-7">
+                <div style="background:linear-gradient(135deg,var(--teal-dark),var(--teal-primary));border-radius:var(--radius-xl);padding:3rem;text-align:center;color:#fff">
+                    <i class="fas fa-comment-alt-exclamation fa-2x mb-3 d-block" style="opacity:.7"></i>
+                    <h4 style="font-family:var(--font-display);font-weight:800;margin-bottom:.75rem">Report a Concern</h4>
+                    <p style="color:rgba(255,255,255,.75);margin-bottom:1.5rem">To report an ethics concern confidentially, email us at: <strong>ethics@aquaserve.co.ke</strong><br>All reports are handled with strict confidentiality.</p>
+                    <a href="mailto:ethics@aquaserve.co.ke" class="btn btn-white">
+                        <i class="fas fa-envelope me-2"></i>ethics@aquaserve.co.ke
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

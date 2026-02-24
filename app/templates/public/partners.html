@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Partners & Clients{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div class="container page-header-content">
+        <h1>Partners & Clients</h1>
+        <p class="lead">Collaborating with leading organizations to maximize WASH impact across Africa.</p>
+    </div>
+</div>
+<section class="py-5">
+    <div class="container">
+        {% if partners %}
+        <div class="row g-4">
+            {% for partner in partners %}
+            <div class="col-md-4 col-lg-3">
+                <div class="aqua-card p-4 text-center h-100">
+                    <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:900;color:var(--teal-primary);margin-bottom:.75rem">{{ partner.name }}</div>
+                    {% if partner.description %}<p style="font-size:.85rem;color:var(--neutral-600)">{{ partner.description }}</p>{% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <!-- Static partner showcase -->
+        <div class="row g-4 mb-5">
+            {% for name, type in [
+                ('UNICEF Kenya', 'UN Agency'), ('WaterAid', 'INGO'),
+                ('GIZ Kenya', 'Bilateral'), ('WHO Kenya', 'UN Agency'),
+                ('World Bank', 'Multilateral'), ('USAID Kenya', 'Bilateral'),
+                ('Save the Children', 'INGO'), ('IRC', 'INGO'),
+                ('Ministry of Water', 'Government'), ('KWSP', 'Government'),
+            ] %}
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="aqua-card p-3 text-center">
+                    <div style="font-family:var(--font-display);font-size:1.1rem;font-weight:800;color:var(--teal-primary);margin-bottom:.25rem">{{ name }}</div>
+                    <div style="font-size:.75rem;color:var(--neutral-400);font-weight:500">{{ type }}</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div style="background:linear-gradient(135deg,var(--teal-dark),var(--teal-primary));border-radius:var(--radius-xl);padding:3rem;text-align:center;color:#fff">
+            <h3 style="font-family:var(--font-display);font-weight:800;margin-bottom:.75rem">Become a Partner</h3>
+            <p style="color:rgba(255,255,255,.75);margin-bottom:1.5rem;max-width:500px;margin-inline:auto">Interested in collaborating with AquaServe on WASH programming? We welcome partnerships with donors, governments, NGOs, and research institutions.</p>
+            <a href="{{ url_for('public.contact') }}?inquiry_type=partnership" class="btn btn-white">
+                <i class="fas fa-handshake me-2"></i>Explore Partnership
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

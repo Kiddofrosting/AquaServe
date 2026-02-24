@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Admin — Documents{% endblock %}
+{% block content %}
+<div class="admin-wrapper">
+    {% include "admin/_sidebar.html" %}
+    <div class="admin-content">
+        <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
+            <h4 style="font-family:var(--font-display);font-weight:800;margin:0">Document Repository</h4>
+            <a href="{{ url_for('portal.upload_document') }}" class="btn btn-aqua btn-sm"><i class="fas fa-upload me-2"></i>Upload Document</a>
+        </div>
+        <div class="chart-card">
+            <div class="table-responsive">
+                <table class="table table-aqua mb-0">
+                    <thead><tr><th>Title</th><th>Type</th><th>Access</th><th>Uploader</th><th>Downloads</th><th>Date</th><th>Size</th><th></th></tr></thead>
+                    <tbody>
+                        {% for doc in documents %}
+                        <tr>
+                            <td style="font-weight:600;max-width:200px">{{ doc.title }}</td>
+                            <td style="font-size:.8rem">{{ doc.document_type.replace('_',' ').title() }}</td>
+                            <td><span class="badge" style="background:{{ 'var(--aqua-50)' if doc.access_level == 'partner' else '#f0fdf4' if doc.access_level == 'public' else '#fef2f2' }};color:{{ 'var(--teal-primary)' if doc.access_level == 'partner' else '#16a34a' if doc.access_level == 'public' else '#dc2626' }};font-size:.65rem">{{ doc.access_level }}</span></td>
+                            <td style="font-size:.8rem">{{ doc.uploader_email or '—' }}</td>
+                            <td>{{ doc.download_count or 0 }}</td>
+                            <td style="font-size:.8rem;white-space:nowrap">{{ doc.uploaded_at.strftime('%d %b %Y') if doc.uploaded_at else '' }}</td>
+                            <td style="font-size:.8rem">{{ (doc.file_size // 1024)|int if doc.file_size else '—' }}KB</td>
+                            <td>
+                                <form method="POST" action="{{ url_for('admin.document_delete', doc_id=doc._id) }}" onsubmit="return confirm('Delete this document permanently?')">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete"><i class="fas fa-trash"></i></button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="8" class="text-center py-4 text-muted">No documents yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

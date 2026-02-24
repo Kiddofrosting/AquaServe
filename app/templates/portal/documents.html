@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Portal — Documents{% endblock %}
+{% block content %}
+<div class="portal-header">
+    <div class="container d-flex align-items-center justify-content-between flex-wrap gap-3">
+        <div>
+            <h2 style="color:#fff;font-family:var(--font-display);font-weight:800;margin-bottom:.25rem">Document Repository</h2>
+            <p style="color:rgba(255,255,255,.7);margin:0">{{ documents|length }} documents accessible to you</p>
+        </div>
+        {% if current_user.is_project_manager %}
+        <a href="{{ url_for('portal.upload_document') }}" class="btn btn-white btn-sm">
+            <i class="fas fa-upload me-2"></i>Upload Document
+        </a>
+        {% endif %}
+    </div>
+</div>
+<section class="py-4">
+    <div class="container">
+        <!-- Filters -->
+        <div class="aqua-card p-3 mb-4">
+            <form method="GET" class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <select name="type" class="form-select form-select-sm">
+                        <option value="">All Types</option>
+                        {% for t in doc_types %}
+                        <option value="{{ t }}" {{ 'selected' if filters.type == t }}>{{ t.replace('_',' ').title() }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <select name="project" class="form-select form-select-sm">
+                        <option value="">All Projects</option>
+                        {% for p in projects_list %}
+                        <option value="{{ p._id }}" {{ 'selected' if filters.project == p._id|string }}>{{ p.title }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-aqua btn-sm flex-fill">Filter</button>
+                        {% if filters.type or filters.project %}
+                        <a href="{{ url_for('portal.documents') }}" class="btn btn-aqua-outline btn-sm">Clear</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="aqua-card">
+            {% for doc in documents %}
+            {% set ext = doc.original_filename.split('.')[-1].lower() if doc.original_filename else 'pdf' %}
+            <div class="document-row">
+                <div class="doc-icon doc-icon-{{ ext }}">
+                    <i class="fas fa-file-{{ 'pdf' if ext == 'pdf' else 'word' if ext in ['doc','docx'] else 'excel' if ext in ['xls','xlsx'] else 'alt' }}"></i>
+                </div>
+                <div class="flex-fill">
+                    <div style="font-weight:600;font-size:.875rem">{{ doc.title }}</div>
+                    <div style="font-size:.75rem;color:var(--neutral-500)">
+                        {{ doc.document_type.replace('_',' ').title() }}
+                        {% if doc.project_title %} · {{ doc.project_title }}{% endif %}
+                        · {{ doc.uploaded_at.strftime('%d %b %Y') if doc.uploaded_at else '' }}
+                        · {{ (doc.file_size // 1024)|int }}KB
+                    </div>
+                </div>
+                <span class="badge" style="background:{{ 'var(--aqua-50)' if doc.access_level == 'partner' else '#f0fdf4' if doc.access_level == 'public' else '#fef2f2' }};color:{{ 'var(--teal-primary)' if doc.access_level == 'partner' else '#16a34a' if doc.access_level == 'public' else '#dc2626' }};font-size:.65rem;font-weight:600">{{ doc.access_level }}</span>
+                <a href="{{ url_for('portal.download_document', doc_id=doc._id) }}" class="btn btn-aqua btn-sm" style="font-size:.8rem;padding:.4rem .9rem">
+                    <i class="fas fa-download me-1"></i>Download
+                </a>
+            </div>
+            {% else %}
+            <div class="p-5 text-center text-muted">
+                <i class="fas fa-folder-open fa-3x d-block mb-3 opacity-25"></i>
+                <p>No documents available yet.</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% if total_pages > 1 %}
+        <nav class="mt-4">
+            <ul class="pagination justify-content-center">
+                {% for p in range(1, total_pages + 1) %}
+                <li class="page-item {{ 'active' if p == page }}">
+                    <a class="page-link" href="{{ url_for('portal.documents', page=p) }}">{{ p }}</a>
+                </li>
+                {% endfor %}
+            </ul>
+        </nav>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

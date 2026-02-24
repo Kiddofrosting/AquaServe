@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Careers{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div class="container page-header-content">
+        <nav aria-label="breadcrumb" class="breadcrumb-aqua mb-3">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{{ url_for('public.home') }}">Home</a></li>
+                <li class="breadcrumb-item active">Careers</li>
+            </ol>
+        </nav>
+        <h1>Careers & Opportunities</h1>
+        <p class="lead">Join a team dedicated to transforming WASH outcomes across East Africa.</p>
+    </div>
+</div>
+<section class="py-5">
+    <div class="container">
+        {% if jobs %}
+        <div class="row g-4">
+            {% for job in jobs %}
+            <div class="col-md-6">
+                <div class="aqua-card p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-3 flex-wrap gap-2">
+                        <h5 style="font-family:var(--font-display);font-weight:800;margin:0">{{ job.title }}</h5>
+                        <span class="badge" style="background:var(--aqua-50);color:var(--teal-primary);font-size:.7rem;font-weight:600">{{ job.type }}</span>
+                    </div>
+                    <p style="color:var(--neutral-600);font-size:.9rem;line-height:1.7;margin-bottom:1rem">{{ job.description }}</p>
+                    <div class="d-flex gap-3 text-muted small mb-3">
+                        <span><i class="fas fa-map-marker-alt me-1"></i>{{ job.location }}</span>
+                        <span><i class="fas fa-calendar me-1"></i>{{ job.deadline.strftime('%d %b %Y') if job.deadline else 'Open' }}</span>
+                    </div>
+                    <a href="mailto:careers@aquaserve.co.ke?subject=Application: {{ job.title }}" class="btn btn-aqua btn-sm">
+                        <i class="fas fa-paper-plane me-2"></i>Apply Now
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-briefcase fa-3x text-muted opacity-25 d-block mb-3"></i>
+            <h5 class="text-muted">No current openings</h5>
+            <p class="text-muted">We regularly hire WASH consultants and specialists. Send your CV to <a href="mailto:careers@aquaserve.co.ke">careers@aquaserve.co.ke</a>.</p>
+        </div>
+        {% endif %}
+
+        <!-- Spontaneous application -->
+        <div class="row justify-content-center mt-5">
+            <div class="col-lg-8">
+                <div style="background:var(--aqua-50);border:1px solid var(--aqua-100);border-radius:var(--radius-xl);padding:2.5rem;text-align:center">
+                    <h4 style="font-family:var(--font-display);font-weight:800;margin-bottom:.75rem">Didn't find what you're looking for?</h4>
+                    <p class="text-muted mb-3">We welcome expressions of interest from experienced WASH professionals, M&E specialists, engineers, and community development practitioners.</p>
+                    <a href="mailto:careers@aquaserve.co.ke" class="btn btn-aqua">
+                        <i class="fas fa-envelope me-2"></i>Send Spontaneous Application
+                    </a>
+                    <p class="text-muted small mt-3 mb-0"><i class="fas fa-info-circle me-1"></i>AquaServe is an equal opportunity employer committed to diversity and inclusion.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

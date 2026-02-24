@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Contact Us{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container page-header-content">
+        <nav aria-label="breadcrumb" class="breadcrumb-aqua mb-3">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{{ url_for('public.home') }}">Home</a></li>
+                <li class="breadcrumb-item active">Contact</li>
+            </ol>
+        </nav>
+        <h1>Get In Touch</h1>
+        <p class="lead">Let's discuss your next WASH project, evaluation, or partnership opportunity.</p>
+    </div>
+</div>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Contact Info -->
+            <div class="col-lg-4">
+                <div class="contact-info-card">
+                    <h4 style="font-family:var(--font-display);font-weight:800;margin-bottom:1.5rem">Contact Information</h4>
+
+                    {% for icon, title, content in [
+                        ('fa-map-marker-alt', 'Office', 'Westlands Business Park<br>Nairobi, Kenya'),
+                        ('fa-envelope', 'Email', 'info@aquaserve.co.ke'),
+                        ('fa-phone', 'Phone', '+254 700 000 000'),
+                        ('fa-clock', 'Hours', 'Mon–Fri: 8:00 AM – 5:00 PM EAT'),
+                    ] %}
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">
+                            <i class="fas {{ icon }}"></i>
+                        </div>
+                        <div>
+                            <div style="font-size:.75rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.2rem">{{ title }}</div>
+                            <div style="color:rgba(255,255,255,.85);font-size:.9rem">{{ content | safe }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                    <hr style="border-color:rgba(255,255,255,.15);margin:1.5rem 0">
+
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+
+                    <div style="margin-top:2rem;padding:1rem;background:rgba(255,255,255,.08);border-radius:10px;border:1px solid rgba(255,255,255,.12)">
+                        <div style="font-size:.8rem;color:rgba(255,255,255,.6);margin-bottom:.5rem">Response Time</div>
+                        <div style="font-size:.9rem;color:#fff;font-weight:600">We respond within 2 business days</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="col-lg-8">
+                <div class="form-card">
+                    <h4 style="font-family:var(--font-display);font-weight:800;margin-bottom:.5rem">Send Us a Message</h4>
+                    <p class="text-muted small mb-4">All fields marked * are required. Your data is protected per our <a href="{{ url_for('public.privacy') }}">Privacy Policy</a>.</p>
+
+                    <form method="POST" action="{{ url_for('public.contact') }}" novalidate>
+                        {{ form.hidden_tag() }}
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Full Name *</label>
+                                {{ form.name(class="form-control " + ("is-invalid" if form.name.errors else ""), placeholder="Jane Doe") }}
+                                {% for e in form.name.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email Address *</label>
+                                {{ form.email(class="form-control " + ("is-invalid" if form.email.errors else ""), placeholder="jane@organisation.org") }}
+                                {% for e in form.email.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Organisation</label>
+                                {{ form.organization(class="form-control " + ("is-invalid" if form.organization.errors else ""), placeholder="Organisation name") }}
+                                {% for e in form.organization.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Phone</label>
+                                {{ form.phone(class="form-control", placeholder="+254 700 000 000") }}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Inquiry Type *</label>
+                                {{ form.inquiry_type(class="form-select " + ("is-invalid" if form.inquiry_type.errors else "")) }}
+                                {% for e in form.inquiry_type.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Subject *</label>
+                                {{ form.subject(class="form-control " + ("is-invalid" if form.subject.errors else ""), placeholder="Brief subject") }}
+                                {% for e in form.subject.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Message * <small class="text-muted">(20–3000 characters)</small></label>
+                                {{ form.message(class="form-control " + ("is-invalid" if form.message.errors else ""), rows=6, placeholder="Tell us about your project, needs, or how we can collaborate...") }}
+                                {% for e in form.message.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check">
+                                    {{ form.gdpr_consent(class="form-check-input " + ("is-invalid" if form.gdpr_consent.errors else "")) }}
+                                    <label class="form-check-label small" for="{{ form.gdpr_consent.id }}">
+                                        I consent to AquaServe Consulting Ltd processing my personal data to respond to this inquiry, in accordance with the <a href="{{ url_for('public.privacy') }}">Privacy Policy</a> and Kenya Data Protection Act 2019. *
+                                    </label>
+                                    {% for e in form.gdpr_consent.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-aqua">
+                                    <i class="fas fa-paper-plane me-2"></i>Send Message
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
